@@ -110,7 +110,12 @@ export const services = [
   },
 ];
 export const demo = {
-  slots: ["10:00 AM", "1:00 PM", "4:00 PM", "7:00 PM"],
+  slots: [
+    "9:00 AM-12:00 PM",
+    "12:30 PM-3:30 PM",
+    "4:00 PM-7:00 PM",
+    "7:30 PM-10:30 PM",
+  ],
   base: 1499,
   packages: { Standard: 699, Special: 1299, Premium: 1999 },
   extras: [

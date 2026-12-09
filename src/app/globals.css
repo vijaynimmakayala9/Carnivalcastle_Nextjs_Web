@@ -292,6 +292,7 @@ main > div,
 }
 .cc-booking-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   align-items: start;
   min-width: 0;
@@ -380,6 +381,8 @@ main > div,
 }
 .cc-collections {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 18px;
 }
 .cc-collection-title {
@@ -543,6 +546,7 @@ main > div,
   border-radius: 12px;
 }
 .cc-calendar input {
+  min-width: 0;
   max-width: 100%;
   min-height: 44px;
 }
@@ -579,17 +583,93 @@ main > div,
 }
 .cc-slot-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
   gap: 8px;
   margin-top: 10px;
 }
-.cc-slot-grid button {
-  min-height: 44px;
-  border: 1px solid #e3d8e8;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 13px;
+.cc-slot-picker {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
+.cc-slot-note {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #6b5b73;
+  line-height: 1.5;
+}
+.cc-slot-grid button {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  min-height: 94px;
+  padding: 10px;
+  border: 1px solid #e3d8e8;
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+  color: #26083f;
+  font-size: 13px;
+  touch-action: manipulation;
+}
+.cc-slot-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #510a68;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cc-slot-meta svg {
+  flex-shrink: 0;
+}
+.cc-slot-check {
+  margin-left: auto;
+}
+.cc-slot-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  row-gap: 2px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.cc-slot-time > span {
+  white-space: nowrap;
+}
+.cc-slot-caption {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #6b5b73;
+}
+.cc-slot-grid button[aria-pressed="true"] {
+  border-color: #b8952f;
+  background: #fff8e6;
+  box-shadow: inset 0 0 0 1px #d7b64b;
+}
+.cc-details > span > svg {
+  flex-shrink: 0;
+}
+.cc-details .cc-estimate-date {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.cc-estimate-date small {
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .cc-slot-grid button:hover {
+    border-color: #b8952f;
+  }
+}
+
 .cc-ticket-heading {
   background: #26083f;
   color: #ebd58a;
@@ -638,9 +718,6 @@ main > div,
   .cc-theatre-grid,
   .cc-location-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .cc-slot-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (min-width: 1024px) {
@@ -908,6 +985,7 @@ body:has(.cc-unified) a[aria-label="Contact Carnival Castle on WhatsApp"] {
 .cc-floating-portal .cc-total-toggle {
   flex: 1;
   flex-shrink: 1;
+  overflow-wrap: anywhere;
 }
 .cc-floating-portal .cc-gold-button {
   max-width: 52%;
@@ -975,4 +1053,31 @@ body:has(.cc-action-fixed) a[aria-label="Contact Carnival Castle on WhatsApp"] {
 }
 .cc-action-fixed .cc-floating-inner {
   max-width: 1200px;
+}
+
+/* Keep controls usable on compact phones and when the viewport is zoomed. */
+@media (max-width: 359px) {
+  .cc-floating-portal .cc-floating-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 6px;
+  }
+  .cc-floating-portal .cc-total-toggle {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cc-floating-portal .cc-gold-button {
+    max-width: none;
+  }
+  .cc-floating-portal .cc-back-button,
+  .cc-floating-portal .cc-gold-button {
+    min-width: 0;
+  }
+  .cc-floating-portal .cc-floating-row svg {
+    flex-shrink: 0;
+  }
 }

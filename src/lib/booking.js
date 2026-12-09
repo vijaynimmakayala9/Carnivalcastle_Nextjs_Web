@@ -26,6 +26,31 @@ export function today() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 const clean = (v) => (typeof v === "string" ? v.slice(0, 160) : "");
+// Slot strings remain the stored booking values. The chosen date is the start date.
+export function getSlotDetails(slot) {
+  if (!demo.slots.includes(slot)) return null;
+  const [start, end] = slot.split("-");
+  const minutes = (time) => {
+    const [clock, period] = time.split(" ");
+    const [hour, minute] = clock.split(":").map(Number);
+    return (hour % 12) * 60 + minute + (period === "PM" ? 720 : 0);
+  };
+  const from = minutes(start),
+    to = minutes(end);
+  const overnight = to < from;
+  return {
+    start,
+    end,
+    overnight,
+    duration: to - from + (overnight ? 1440 : 0),
+  };
+}
+export function slotLabel(slot) {
+  const details = getSlotDetails(slot);
+  return details
+    ? `${details.start} – ${details.end}${details.overnight ? " (next day)" : ""}`
+    : "";
+}
 export function normalize(value = {}) {
   const v = value && typeof value === "object" ? value : {};
   const extras = Object.fromEntries(

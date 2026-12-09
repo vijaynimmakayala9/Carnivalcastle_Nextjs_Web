@@ -1,4 +1,4 @@
-import { totals, money } from "@/lib/booking";
+import { totals, money, slotLabel } from "@/lib/booking";
 import { demo, theaters } from "@/data/site";
 import { Ticket, MapPin, CalendarDays, Users } from "lucide-react";
 export default function BookingEstimate({ state }) {
@@ -21,7 +21,10 @@ export default function BookingEstimate({ state }) {
           </span>
           <span>
             <CalendarDays size={16} />
-            {state.date || "Choose a date"} {state.slot}
+            <span className="cc-estimate-date">
+              {state.date || "Choose a date"}
+              {state.slot && <small>{slotLabel(state.slot)}</small>}
+            </span>
           </span>
           <span>
             <Users size={16} />

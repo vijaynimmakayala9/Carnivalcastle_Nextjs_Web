@@ -6,7 +6,7 @@ import { Check, Ticket } from "lucide-react";
 import { useBooking } from "@/context/BookingContext";
 import { demo, occasions, theaters } from "@/data/site";
 import { packages } from "@/data/packages";
-import { money, totals } from "@/lib/booking";
+import { money, totals, slotLabel } from "@/lib/booking";
 import { flow, entryPatch, issues, includedIds } from "@/lib/unifiedBooking";
 import { Venue, Theatre } from "./BookingVenue";
 import BookingExtras from "./BookingExtras";
@@ -100,7 +100,7 @@ export default function UnifiedBooking({ index }) {
     ["Venue", `${state.location} · ${state.date}`, 0],
     [
       "Theatre & slot",
-      `${theaters.find((t) => t.slug === state.theatre)?.name || ""} · ${state.slot} · ${state.guests} guests`,
+      `${theaters.find((t) => t.slug === state.theatre)?.name || ""} · ${slotLabel(state.slot)} · ${state.guests} guests`,
       1,
     ],
     [

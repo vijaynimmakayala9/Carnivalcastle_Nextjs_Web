@@ -1,5 +1,5 @@
 import { demo, locations, theaters } from "@/data/site";
-import { today } from "@/lib/booking";
+import { today, getSlotDetails } from "@/lib/booking";
 import {
   MapPin,
   Check,
@@ -7,6 +7,7 @@ import {
   Plus,
   CalendarDays,
   Clapperboard,
+  Clock,
 } from "lucide-react";
 import { getTheatreArtwork } from "@/data/theatreArtwork";
 function Guests({ state, patch }) {
@@ -85,19 +86,48 @@ export function Theatre({ state, patch }) {
           );
         })}
       </div>
-      <fieldset id="slot">
-        <legend className="cc-step-heading">Time slot</legend>
+      <fieldset
+        id="slot"
+        className="cc-slot-picker"
+        aria-describedby="cc-slot-note"
+      >
+        <legend className="cc-step-heading">
+          Choose your 3-hour time slot
+        </legend>
+        <p id="cc-slot-note" className="cc-slot-note">
+          Each slot includes three hours, with a 30-minute gap between sessions.
+        </p>
         <div className="cc-slot-grid">
-          {demo.slots.map((slot) => (
-            <button
-              type="button"
-              key={slot}
-              aria-pressed={state.slot === slot}
-              onClick={() => patch({ slot }, "guests")}
-            >
-              {slot}
-            </button>
-          ))}
+          {demo.slots.map((slot) => {
+            const { start, end } = getSlotDetails(slot);
+            const selected = state.slot === slot;
+            return (
+              <button
+                type="button"
+                key={slot}
+                aria-pressed={selected}
+                onClick={() => patch({ slot }, "guests")}
+              >
+                <span className="cc-slot-meta">
+                  <Clock size={15} aria-hidden="true" />
+                  <span>3 hours</span>
+                  {selected && (
+                    <Check
+                      size={16}
+                      className="cc-slot-check"
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
+                <span className="cc-slot-time">
+                  <span>{start}</span>
+                  <span aria-hidden="true">–</span>
+                  <span>{end}</span>
+                </span>
+                <span className="cc-slot-caption">Same day</span>
+              </button>
+            );
+          })}
         </div>
       </fieldset>
       <Guests state={state} patch={patch} />
@@ -156,7 +186,12 @@ export function Venue({ state, patch, includeTheatre = false }) {
             type="button"
             key={d.value}
             aria-pressed={state.date === d.value}
-            onClick={() => patch({ date: d.value, slot: "" })}
+            onClick={() =>
+              patch({
+                date: d.value,
+                slot: state.date === d.value ? state.slot : "",
+              })
+            }
           >
             <small>{d.day}</small>
             <b>{d.number}</b>
@@ -170,7 +205,12 @@ export function Venue({ state, patch, includeTheatre = false }) {
           type="date"
           min={today()}
           value={state.date}
-          onChange={(e) => patch({ date: e.target.value, slot: "" })}
+          onChange={(e) =>
+            patch({
+              date: e.target.value,
+              slot: state.date === e.target.value ? state.slot : "",
+            })
+          }
         />
       </label>
       {includeTheatre ? <Theatre state={state} patch={patch} /> : null}
