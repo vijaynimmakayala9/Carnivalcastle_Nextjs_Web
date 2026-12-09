@@ -12,13 +12,20 @@ export const initial = {
   mode: "basic",
   status: "",
   customer: { name: "", phone: "", email: "" },
-  person: "", partner: "", accepted: false, entryPoint: "direct", entryPage: "/booknow", websiteName: site.name, websiteDomain: new URL(site.url).hostname, bookingSource: "website",
+  person: "",
+  partner: "",
+  accepted: false,
+  entryPoint: "direct",
+  entryPage: "/booknow",
+  websiteName: site.name,
+  websiteDomain: new URL(site.url).hostname,
+  bookingSource: "website",
 };
 export function today() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
-const clean = v => typeof v === "string" ? v.slice(0,160) : "";
+const clean = (v) => (typeof v === "string" ? v.slice(0, 160) : "");
 export function normalize(value = {}) {
   const v = value && typeof value === "object" ? value : {};
   const extras = Object.fromEntries(
@@ -44,10 +51,27 @@ export function normalize(value = {}) {
       typeof v.plan === "string" && Object.hasOwn(demo.packages, v.plan)
         ? v.plan
         : "Standard",
-    customer: { name: clean(v.customer?.name), phone: clean(v.customer?.phone), email: clean(v.customer?.email) },
-    person: clean(v.person), partner: clean(v.partner), accepted: v.accepted === true,
-    entryPoint: ["direct","occasion","packages","theatre","addons"].includes(v.entryPoint) ? v.entryPoint : "direct",
-    entryPage: typeof v.entryPage === "string" && /^\/(?!\/)/.test(v.entryPage) ? v.entryPage.slice(0,200) : "/booknow",
+    customer: {
+      name: clean(v.customer?.name),
+      phone: clean(v.customer?.phone),
+      email: clean(v.customer?.email),
+    },
+    person: clean(v.person),
+    partner: clean(v.partner),
+    accepted: v.accepted === true,
+    entryPoint: [
+      "direct",
+      "occasion",
+      "packages",
+      "theatre",
+      "addons",
+    ].includes(v.entryPoint)
+      ? v.entryPoint
+      : "direct",
+    entryPage:
+      typeof v.entryPage === "string" && /^\/(?!\/)/.test(v.entryPage)
+        ? v.entryPage.slice(0, 200)
+        : "/booknow",
     extras,
     coupon: typeof v.coupon === "string" ? v.coupon.slice(0, 30) : "",
     mode: v.mode === "combo" ? "combo" : "basic",
@@ -58,11 +82,17 @@ export function reducer(state, action) {
   if (action.type === "reset") return { ...initial };
   if (action.type === "restore") return normalize(action.value);
   if (action.type === "patch")
-    return normalize({ ...state, status: "", accepted: false, ...action.value });
+    return normalize({
+      ...state,
+      status: "",
+      accepted: false,
+      ...action.value,
+    });
   if (action.type === "extra")
     return normalize({
       ...state,
-      status: "", accepted: false,
+      status: "",
+      accepted: false,
       extras: { ...state.extras, [action.id]: action.quantity },
     });
   return state;

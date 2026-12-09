@@ -57,7 +57,10 @@ export default function PaymentFail() {
           </>
         ) : (
           <>
-            <XCircle className="mx-auto text-royal-purple motion-safe:animate-[cc-pop_.5s_ease-out]" size={42} />
+            <XCircle
+              className="mx-auto text-royal-purple motion-safe:animate-[cc-pop_.5s_ease-out]"
+              size={42}
+            />
             <h1 className="font-serif text-3xl font-bold">
               {valid
                 ? stage === "payment-success"

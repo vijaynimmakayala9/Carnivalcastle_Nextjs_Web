@@ -1,4 +1,4 @@
-export const theatreArtwork=[
+export const theatreArtwork = [
   {
     name: "Joy Theatre",
     tags: ["Dark", "Stars", "Neon"],
@@ -73,4 +73,5 @@ export const theatreArtwork=[
   },
 ];
 
-export const getTheatreArtwork = name => theatreArtwork.find(item => item.name === name);
+export const getTheatreArtwork = (name) =>
+  theatreArtwork.find((item) => item.name === name);

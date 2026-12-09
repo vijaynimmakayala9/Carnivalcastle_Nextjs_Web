@@ -30,8 +30,16 @@ const icons = {
   Checkout: Wallet,
 };
 export default function RoyalBookingProgress({ flow, index }) {
-  const track=useRef(null);
-  useEffect(()=>{const el=track.current;const active=el?.querySelector('[aria-current="step"]');if(el&&active)el.scrollLeft=active.offsetLeft-el.offsetLeft-(el.clientWidth-active.clientWidth)/2;},[index]);
+  const track = useRef(null);
+  useEffect(() => {
+    const el = track.current;
+    const active = el?.querySelector('[aria-current="step"]');
+    if (el && active)
+      el.scrollLeft =
+        active.offsetLeft -
+        el.offsetLeft -
+        (el.clientWidth - active.clientWidth) / 2;
+  }, [index]);
   if (index < 0 || !flow.length) return null;
   return (
     <div className="mb-3 min-w-0">

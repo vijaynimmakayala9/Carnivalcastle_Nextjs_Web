@@ -196,7 +196,8 @@ export function FestivalBookingAccent() {
       <div>
         <p className="font-semibold text-primary-text">{theme.message}</p>
         <p className="text-xs text-secondary-text">
-          Festive design only — booking options and estimated prices are unchanged.
+          Festive design only — booking options and estimated prices are
+          unchanged.
         </p>
       </div>
     </div>

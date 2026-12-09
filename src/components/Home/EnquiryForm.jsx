@@ -317,8 +317,8 @@ export default function EnquiryForm() {
           <div className="mb-4 flex items-start gap-2 rounded-xl border border-luxury-gold/30 bg-[#FFF8E6] px-3 py-2.5 text-[#765622]">
             <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
             <p className="text-[11px] leading-relaxed sm:text-xs">
-              <strong>Enquiry preview:</strong> No details are sent or saved. For a
-              real enquiry, please call Carnival Castle.
+              <strong>Enquiry preview:</strong> No details are sent or saved.
+              For a real enquiry, please call Carnival Castle.
             </p>
           </div>
           {/* =====================================

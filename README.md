@@ -33,12 +33,12 @@ No backend credentials or database are required for the current implementation. 
 
 ### Available commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm test` | Run Node.js logic and static checks |
-| `npm run lint` | Run ESLint |
-| `npm run build` | Build the production application |
+| Command         | Purpose                                        |
+| --------------- | ---------------------------------------------- |
+| `npm run dev`   | Start the development server                   |
+| `npm test`      | Run Node.js logic and static checks            |
+| `npm run lint`  | Run ESLint                                     |
+| `npm run build` | Build the production application               |
 | `npm run start` | Serve the application after a successful build |
 
 ## Website features
@@ -56,17 +56,17 @@ No backend credentials or database are required for the current implementation. 
 
 All booking steps share one `BookingContext` and use the same booking components and price calculations.
 
-| Step | Route | Purpose |
-| --- | --- | --- |
-| 1. Venue | `/booknow` | Select location and date |
-| 2. Theatre & Slot | `/bookingdetails` | Select theatre, time slot and guest count |
-| 3. Customer Details | `/customer-details` | Customer name, mobile number and optional email |
-| 4. Occasion | `/occassions` | Occasion and celebration person's name; second partner name for anniversaries |
-| 5. Package | `/basicplan` | Select a plan, review inclusions and add optional extras |
-| 6. Cake | `/cakescomponent` | Choose additional cakes and quantities |
-| 7. Food | `/food` | Choose food and beverages |
-| 8. Add-ons | `/addonscomponent` | Choose celebration extras |
-| 9. Summary & Payment | `/bookingsummary` | Review selections, edit details, apply coupon, accept terms and initiate simulated payment |
+| Step                 | Route               | Purpose                                                                                    |
+| -------------------- | ------------------- | ------------------------------------------------------------------------------------------ |
+| 1. Venue             | `/booknow`          | Select location and date                                                                   |
+| 2. Theatre & Slot    | `/bookingdetails`   | Select theatre, time slot and guest count                                                  |
+| 3. Customer Details  | `/customer-details` | Customer name, mobile number and optional email                                            |
+| 4. Occasion          | `/occassions`       | Occasion and celebration person's name; second partner name for anniversaries              |
+| 5. Package           | `/basicplan`        | Select a plan, review inclusions and add optional extras                                   |
+| 6. Cake              | `/cakescomponent`   | Choose additional cakes and quantities                                                     |
+| 7. Food              | `/food`             | Choose food and beverages                                                                  |
+| 8. Add-ons           | `/addonscomponent`  | Choose celebration extras                                                                  |
+| 9. Summary & Payment | `/bookingsummary`   | Review selections, edit details, apply coupon, accept terms and initiate simulated payment |
 
 ### Booking behaviour
 
@@ -117,12 +117,12 @@ Use `src/data/festivalDesigns.js` for visual presets, `festivalEffects.js` for d
 
 ## Brand colours
 
-| Token | Hex |
-| --- | --- |
+| Token        | Hex       |
+| ------------ | --------- |
 | Royal Purple | `#510A68` |
-| Deep Purple | `#26083F` |
-| Luxury Gold | `#D7B64B` |
-| Light Gold | `#EBD58A` |
+| Deep Purple  | `#26083F` |
+| Luxury Gold  | `#D7B64B` |
+| Light Gold   | `#EBD58A` |
 
 White, lavender and light surface colours complete the base design. Global Tailwind tokens and shared styles are maintained in `src/app/globals.css`.
 
@@ -154,23 +154,23 @@ carnival-castle-next/
 
 ### Common configuration files
 
-| File | Responsibility |
-| --- | --- |
-| `src/data/site.js` | Website identity, contact details, locations, theatres, occasions, media and sample prices |
-| `src/data/theatreArtwork.js` | Theatre image and visual information |
-| `src/data/packages.js` | Package definitions and inclusions |
-| `src/data/homeHeroes.js` | Homepage hero configuration |
-| `src/components/OurServices/servicesData.js` | Service descriptions and detail-page data |
-| `src/context/BookingContext.jsx` | Booking state and session persistence |
-| `src/lib/booking.js` | State normalization, price calculations and validation |
-| `src/lib/unifiedBooking.js` | Nine-step flow, entry-point handling and package inclusion mapping |
-| `src/components/Global/UnifiedBooking.jsx` | Shared booking interface |
-| `src/components/Global/FloatingBookingBar.jsx` | Floating-to-docked booking actions |
-| `src/components/Global/BookingVenue.jsx` | Venue and theatre selection |
-| `src/components/Global/BookingExtras.jsx` | Cake, food and extra-item selection |
-| `src/components/Global/BookingEstimate.jsx` | Booking price summary |
-| `src/components/Global/RoyalBookingProgress.jsx` | Booking breadcrumbs and step navigation |
-| `src/lib/routes.js` | Public, booking and legacy route inventories |
+| File                                             | Responsibility                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `src/data/site.js`                               | Website identity, contact details, locations, theatres, occasions, media and sample prices |
+| `src/data/theatreArtwork.js`                     | Theatre image and visual information                                                       |
+| `src/data/packages.js`                           | Package definitions and inclusions                                                         |
+| `src/data/homeHeroes.js`                         | Homepage hero configuration                                                                |
+| `src/components/OurServices/servicesData.js`     | Service descriptions and detail-page data                                                  |
+| `src/context/BookingContext.jsx`                 | Booking state and session persistence                                                      |
+| `src/lib/booking.js`                             | State normalization, price calculations and validation                                     |
+| `src/lib/unifiedBooking.js`                      | Nine-step flow, entry-point handling and package inclusion mapping                         |
+| `src/components/Global/UnifiedBooking.jsx`       | Shared booking interface                                                                   |
+| `src/components/Global/FloatingBookingBar.jsx`   | Floating-to-docked booking actions                                                         |
+| `src/components/Global/BookingVenue.jsx`         | Venue and theatre selection                                                                |
+| `src/components/Global/BookingExtras.jsx`        | Cake, food and extra-item selection                                                        |
+| `src/components/Global/BookingEstimate.jsx`      | Booking price summary                                                                      |
+| `src/components/Global/RoyalBookingProgress.jsx` | Booking breadcrumbs and step navigation                                                    |
+| `src/lib/routes.js`                              | Public, booking and legacy route inventories                                               |
 
 ## SEO and routing
 
@@ -186,13 +186,13 @@ Review the approved content, canonical domain and indexing settings before deplo
 
 The following figures come from the included `CLEANUP-REPORT.md`, not from a fresh test run for this README.
 
-| Check | Result |
-| --- | --- |
-| Source modules after cleanup | 133 |
-| Source and test modules parsed | 144 |
-| Syntax errors detected | 0 |
-| Automated tests passed | 48 of 59 |
-| Remaining test failures | 11 |
+| Check                                     | Result       |
+| ----------------------------------------- | ------------ |
+| Source modules after cleanup              | 133          |
+| Source and test modules parsed            | 144          |
+| Syntax errors detected                    | 0            |
+| Automated tests passed                    | 48 of 59     |
+| Remaining test failures                   | 11           |
 | Production build, lint and browser checks | Not verified |
 
 The cleanup removed five obsolete Checkout/Combo components, two duplicate occasion components and Git history from the distribution ZIP. Shared components and route compatibility were retained. Public media assets were preserved to avoid breaking dynamically referenced images. The remaining failures were also present in the original uploaded project; they must be investigated before release.

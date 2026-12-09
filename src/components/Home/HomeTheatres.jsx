@@ -22,7 +22,7 @@ import {
   FestivalCTAIcon,
 } from "@/components/Global/FestivalExperience";
 import { theaters } from "@/data/site";
-import { theatreArtwork as BD_THEMES } from '@/data/theatreArtwork';
+import { theatreArtwork as BD_THEMES } from "@/data/theatreArtwork";
 const TOTAL = BD_THEMES.length;
 const formatNumber = (number) => String(number).padStart(2, "0");
 const arrowClass =

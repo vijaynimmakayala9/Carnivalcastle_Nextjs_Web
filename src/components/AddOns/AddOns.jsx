@@ -296,7 +296,9 @@ function Price({ state, selected, count }) {
         </dl>
         <div className="mt-3 rounded-xl border border-luxury-gold/40 bg-light-lavender p-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-bold text-deep-purple">Estimated total</p>
+            <p className="text-sm font-bold text-deep-purple">
+              Estimated total
+            </p>
             <p
               aria-live="polite"
               className="text-xl font-extrabold tabular-nums text-royal-purple"
@@ -405,8 +407,8 @@ export default function AddOns({ selectedTheatre } = {}) {
       <div className="my-3 flex items-start gap-2 rounded-xl border border-gold-border bg-light-lavender p-3 text-xs leading-relaxed text-deep-purple sm:text-sm">
         <Info size={17} className="mt-0.5 shrink-0 text-royal-purple" />
         <p>
-          <strong>Booking preview only.</strong> No live availability,
-          real prices, reservations or payments.
+          <strong>Booking preview only.</strong> No live availability, real
+          prices, reservations or payments.
         </p>
       </div>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,330px)]">

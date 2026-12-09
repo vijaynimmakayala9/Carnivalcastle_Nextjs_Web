@@ -67,7 +67,16 @@ function Hero({ title, description, image, slug, home = false }) {
             {description}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <CTA href={slug?`/booknow?occasion=${encodeURIComponent(slug)}`:"/booknow"} magnetic>Book Now</CTA>
+            <CTA
+              href={
+                slug
+                  ? `/booknow?occasion=${encodeURIComponent(slug)}`
+                  : "/booknow"
+              }
+              magnetic
+            >
+              Book Now
+            </CTA>
             {home && (
               <a
                 href="tel:+918341428342"
