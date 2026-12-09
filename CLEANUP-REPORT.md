@@ -1,0 +1,5 @@
+# Source cleanup audit
+
+Base: user-uploaded carnival-castle-next.zip (101 MB). Removed Git history from distribution, five unreachable redirect-only Checkout/Combo components, the byte-identical occasion enquiry form (now reuses Enquiry/EnquiryForm), and the old occasion gallery (now uses Global/Gallery). All route files and redirects retained. Gallery presentation on occasion pages now matches the shared mosaic. No public media removed: some images are referenced dynamically and other unused-looking assets are retained conservatively. Updated package-card test to follow the unified booking component rather than deleted legacy modules. No booking logic, dependencies, header, footer or festival changes. Existing test failures are not hidden; production build, lint and browser testing not performed (dependencies not installed). See test results in final response.
+
+Updated scroll-reveal test directory list to match current routes. Final suite: 48 passed, 11 failed; remaining failures also occurred in the original. Syntax: 144 source/test modules parsed, zero errors.

@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@theme {
+  --color-royal-purple: #510a68;
+  --color-deep-purple: #26083f;
+  --color-luxury-gold: #d7b64b;
+  --color-light-gold: #ebd58a;
+  --color-brand-white: #ffffff;
+  --color-light-lavender: #f5f0f7;
+  --color-light-surface: #faf8fc;
+  --color-primary-text: #26083f;
+  --color-secondary-text: #6b5b73;
+  --color-white-text: #ffffff;
+  --color-default-border: #e5d9eb;
+  --color-gold-border: #d7b64b;
+} /* Shared royal visual system */
+:root {
+  color-scheme: light;
+}
+html {
+  scroll-padding-top: 8rem;
+}
+body {
+  overflow-wrap: break-word;
+}
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #510a68;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+} /* Royal collection: distinct motifs for each page family. */
+.royal-page-hero,
+.royal-contact-ticket {
+  background:
+    radial-gradient(ellipse at 80% 0%, #793a9b 0%, transparent 55%),
+    linear-gradient(125deg, #26083f, #510a68 65%, #26083f);
+  border-bottom: 2px solid #d7b64b;
+}
+.royal-hero-arches {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.royal-hero-arches i {
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  width: clamp(130px, 25vw, 340px);
+  height: 140%;
+  border: 1px solid #ebd58a55;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+}
+.royal-hero-arches i:nth-child(2) {
+  transform: translateX(-12%) scale(0.86);
+}
+.royal-hero-arches i:nth-child(3) {
+  transform: translateX(-24%) scale(0.72);
+}
+.royal-location-ticket {
+  position: relative;
+  border-color: #d7b64b99;
+  background: linear-gradient(135deg, #fff, #fff9e9);
+  border-bottom: 2px dashed #d7b64b;
+  box-shadow: 0 6px 18px #26083f0b;
+}
+.royal-medallion {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #510a68;
+  color: #ebd58a;
+  outline: 2px solid #d7b64b;
+  outline-offset: 2px;
+}
+.royal-photo-grid {
+  align-items: start;
+}
+.royal-photo {
+  border: 3px solid #d7b64b;
+  box-shadow: 0 4px 14px #26083f18;
+  border-radius: 18px 18px 9px 9px;
+}
+.royal-photo {
+  aspect-ratio: 5/4;
+}
+.royal-feature-frame {
+  border: 3px solid #d7b64b;
+  border-radius: 48% 48% 18px 18px / 32% 32% 18px 18px;
+  box-shadow:
+    0 0 0 4px #ebd58a44,
+    0 12px 28px #26083f33;
+}
+.royal-choice-arch {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border: 2px solid #d7b64b;
+  border-radius: 50% 50% 8px 8px / 35% 35% 8px 8px;
+  margin-bottom: 8px;
+}
+.royal-editorial,
+.royal-service-card,
+.royal-document,
+.royal-enquiry,
+.royal-booking-panel,
+.royal-faq-group {
+  border-color: #d7b64b80;
+  box-shadow: 0 6px 20px #26083f0b;
+}
+.royal-document,
+.royal-enquiry,
+.royal-booking-panel {
+  border-top: 3px solid #d7b64b;
+  background-image: linear-gradient(150deg, #fff9e955, transparent 35%);
+}
+.royal-summary {
+  border-top: 4px solid #d7b64b;
+  background-image: linear-gradient(135deg, #fff, #fff8e5);
+}
+.royal-option[aria-pressed="true"] {
+  border-color: #b68d30;
+  background: #fff5d7;
+  box-shadow: inset 0 0 0 1px #d7b64b;
+}
+.royal-journey-step[aria-current="step"] {
+  box-shadow: 0 3px 12px #510a6826;
+}
+.royal-faq-group details[open] {
+  border-color: #d7b64b;
+  background: #fffaf0;
+}
+.royal-faq-group summary::marker {
+  color: #510a68;
+}
+@media (max-width: 639px) {
+  .royal-journey-step {
+    flex-basis: 27%;
+  }
+  .royal-feature-frame {
+    border-radius: 42% 42% 12px 12px / 26% 26% 12px 12px;
+  }
+} /* Compact responsive safeguards */
+main,
+main > div,
+.royal-booking-panel,
+.royal-summary {
+  min-width: 0;
+}
+.royal-booking-panel input,
+.royal-booking-panel select,
+.royal-booking-panel textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  .royal-booking-panel,
+  .royal-summary {
+    padding: 12px;
+  }
+  .royal-page-hero h1 {
+    overflow-wrap: anywhere;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Scroll reveals: normal server-rendered content remains visible without JS. */
+@keyframes cc-scroll-reveal-up {
+  from {
+    opacity: 0.12;
+    translate: 0 var(--cc-reveal-distance, 14px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes cc-scroll-reveal-fade {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-active="true"] {
+    animation: cc-scroll-reveal-up 460ms cubic-bezier(0.22, 0.61, 0.36, 1)
+      backwards;
+    animation-delay: var(--cc-reveal-delay, 0ms);
+  }
+  [data-scroll-reveal="fade"][data-reveal-active="true"] {
+    animation-name: cc-scroll-reveal-fade;
+  }
+  [data-reveal-active="true"]:focus-within {
+    animation: none;
+  }
+}
+@media (max-width: 767px) {
+  [data-reveal-active="true"] {
+    --cc-reveal-distance: 8px;
+    animation-duration: 320ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-active="true"] {
+    animation: none !important;
+  }
+}
+/* Grid cells have explicit tracks and dimensions, so skipped painting preserves the photo layout. */
+@supports (content-visibility: auto) {
+  [data-lazy-paint] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 0px;
+  }
+  [data-lazy-paint]:focus-within {
+    content-visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  [data-scroll-reveal="up"][data-reveal-active="true"]:nth-child(3n + 2) {
+    --cc-reveal-delay: 45ms;
+  }
+  [data-scroll-reveal="up"][data-reveal-active="true"]:nth-child(3n) {
+    --cc-reveal-delay: 90ms;
+  }
+}
+/* Booking experience — scoped to booking routes */
+.cc-booking{--cc-purple:#510a68;--cc-gold:#d7b64b;--cc-deep:#26083f;min-width:0}.cc-booking-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:radial-gradient(ellipse at 90% 0%,#712487,transparent 65%),#26083f;color:white;border:1px solid #d7b64b;border-radius:18px;padding:clamp(16px,3vw,32px);margin:12px 0}.cc-booking-hero h1{font-family:var(--font-serif),Georgia,serif;font-size:clamp(26px,4vw,46px);line-height:1.1;font-weight:700;margin:5px 0}.cc-booking-hero p{font-size:13px;color:#e5d6ee}.cc-eyebrow{font-size:10px;letter-spacing:.16em;color:#ebd58a;font-weight:700}.cc-booking-hero>a{color:#ebd58a;border:1px solid #d7b64b;border-radius:30px;padding:9px 14px;font-size:12px;text-decoration:none}.cc-demo-note{font-size:12px;background:#f7effa;border-left:3px solid #d7b64b;padding:10px 12px;margin:0 0 12px;border-radius:6px}.cc-booking-layout{display:grid;gap:14px;align-items:start;min-width:0}.cc-booking-panel{min-width:0;overflow-wrap:anywhere}.cc-booking-actions{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e4d8e9;padding-top:12px}.cc-estimate{border:1px solid #d7b64b;border-radius:18px;overflow:hidden;background:white;min-width:0}.cc-estimate-head{display:grid;gap:5px;background:linear-gradient(135deg,#510a68,#26083f);color:white;padding:20px}.cc-estimate-head svg,.cc-estimate-head>span{color:#ebd58a}.cc-estimate-head>span{font-size:10px;letter-spacing:.15em}.cc-estimate-head h2{font-family:Georgia,serif;font-size:23px}.cc-estimate-head strong{font-size:32px;color:#ebd58a}.cc-estimate-head small{font-size:12px}.cc-estimate-body{padding:14px;display:grid;gap:12px}.cc-details{display:grid;gap:8px;font-size:13px}.cc-details span{display:flex;align-items:center;gap:8px}.cc-breakdown summary{cursor:pointer;font-weight:700;font-size:14px;color:#510a68}.cc-breakdown dl{margin:10px 0;display:grid;gap:8px;font-size:13px}.cc-breakdown dl>div,.cc-line{display:flex;justify-content:space-between;gap:10px;font-size:13px}.cc-line{padding:6px 0;border-top:1px dashed #e0d4e5}.cc-collections{display:grid;gap:18px}.cc-collection-title{display:flex;align-items:center;gap:9px;color:#510a68;margin-bottom:10px}.cc-collection-title h2,.cc-step-heading{font-size:19px;font-weight:700;color:#510a68}.cc-collection-title>span{margin-left:auto;font-size:11px;color:#666}.cc-product-grid,.cc-theatre-grid,.cc-location-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cc-product,.cc-theatre,.cc-location-grid button{position:relative;border:1px solid #e3d8e8;border-radius:14px;overflow:hidden;background:white;min-width:0}.cc-product[data-selected=true],.cc-theatre[aria-pressed=true],.cc-location-grid button[aria-pressed=true],.cc-dates button[aria-pressed=true],.cc-slot-grid button[aria-pressed=true]{border-color:#b8952f;box-shadow:inset 0 0 0 1px #d7b64b;background:#fff8e6}.cc-product-art{height:100px;display:grid;place-items:center;color:#ebd58a;background:radial-gradient(circle,#ffffff19,transparent 65%),linear-gradient(135deg,#712487,#26083f)}.cc-art-food{background:linear-gradient(135deg,#997036,#46230f)}.cc-art-cake{background:linear-gradient(135deg,#a65c83,#672b51)}.cc-selected{position:absolute;top:8px;right:8px;background:#d7b64b;color:#26083f;border-radius:50%;padding:5px;z-index:1}.cc-product-info{padding:10px;display:grid;gap:5px}.cc-product-info h3{font-weight:700;font-size:14px}.cc-product-info strong{color:#510a68}.cc-product-info small,.cc-guest small{font-size:11px;color:#666}.cc-add,.cc-quantity{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d7b64b;border-radius:9px;color:#510a68;min-height:44px;font-weight:700}.cc-quantity{justify-content:space-between;min-width:108px}.cc-quantity button{min-width:40px;min-height:44px;display:grid;place-items:center}.cc-quantity button:disabled{opacity:.35}.cc-location-grid button{padding:16px 10px;display:grid;justify-items:start;gap:6px;text-align:left;color:#510a68;min-height:110px}.cc-location-grid small{font-size:12px}.cc-dates,.cc-step-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x pan-y;padding:3px 2px 8px;position:relative}.cc-dates button{flex:0 0 65px;border:1px solid #e3d8e8;border-radius:12px;display:grid;gap:3px;padding:10px 5px;scroll-snap-align:center}.cc-dates b{font-size:24px;color:#510a68}.cc-dates small{font-size:11px}.cc-calendar,.cc-guest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #e3d8e8;border-radius:12px}.cc-calendar input{max-width:100%;min-height:44px}.cc-guest>div:first-child{display:grid;gap:4px}.cc-theatre{aspect-ratio:4/3;text-align:left;background:#26083f;color:white}.cc-theatre img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.cc-theatre:hover img{transform:scale(1.04)}.cc-theatre-caption{position:absolute;inset:auto 0 0;padding:24px 10px 10px;background:linear-gradient(transparent,#160520e8);display:grid;gap:3px}.cc-theatre-caption small{font-size:10px;color:#ebd58a}.cc-slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.cc-slot-grid button{min-height:44px;border:1px solid #e3d8e8;border-radius:10px;font-weight:600;font-size:13px}.cc-ticket-heading{background:#26083f;color:#ebd58a;padding:18px;border-radius:12px 12px 0 0;font-weight:700;letter-spacing:.1em;font-size:12px}.cc-ticket-details{border-bottom:2px dashed #d7b64b;padding-bottom:14px}.cc-coupon{padding:14px;background:#fff8e6;border:1px dashed #b8952f;border-radius:12px}.cc-status{border:1px solid #d7b64b!important;border-top:8px solid #510a68!important;padding:clamp(20px,5vw,40px)!important;background:linear-gradient(180deg,#fff8e6,white 45%)!important}.cc-step-track>li{scroll-snap-align:center;flex-shrink:0}.cc-booking button:focus-visible{outline:2px solid #510a68;outline-offset:2px}@keyframes cc-pop{from{transform:scale(.65);opacity:0}to{transform:scale(1);opacity:1}}@media(min-width:640px){.cc-product-grid,.cc-theatre-grid,.cc-location-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cc-slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1024px){.cc-booking-layout{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}.cc-estimate{position:sticky;top:140px}}@media(prefers-reduced-motion:reduce){.cc-theatre img{transition:none}.cc-status *{animation:none!important}}
+/* Unified booking: fixed actions clear the mobile app navigation. */
+.cc-unified{padding-bottom:150px}.cc-unified [id]{scroll-margin-top:155px}.cc-unified-field{display:grid;gap:6px;font-weight:600;color:#510a68}.cc-unified-field input,.cc-unified-field select{min-width:0;width:100%;border:1px solid #c8b8ce;border-radius:10px;padding:12px;background:white;color:#26083f;font-size:16px}.cc-unified-field input:focus,.cc-unified-field select:focus{outline:2px solid #d7b64b}.cc-occasion-choice{position:relative;display:grid;gap:6px;justify-items:center;border:2px solid #e6dbe9;border-radius:90px 90px 14px 14px;overflow:hidden;padding:5px 5px 10px;color:#510a68}.cc-occasion-choice img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:85px 85px 10px 10px}.cc-occasion-choice[aria-pressed=true]{border-color:#d7b64b;background:#fff8e3}.cc-inclusions{border:1px solid #d7b64b;border-radius:14px;padding:12px;display:grid;gap:8px}.cc-inclusions div{display:flex;gap:8px;align-items:center;font-size:14px}.cc-inclusions svg{color:#510a68;flex-shrink:0}.cc-summary-ticket{background:linear-gradient(120deg,#26083f,#510a68);color:#ebd58a;padding:18px;border-radius:14px;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}.cc-summary-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d7b64b;padding:10px 0;overflow-wrap:anywhere}.cc-summary-row a,.cc-terms a{color:#510a68;text-decoration:underline}.cc-summary-row p{font-size:14px}.cc-terms{background:#f5eef8;padding:12px;border-radius:12px;font-size:14px}.cc-terms label{display:flex;gap:8px;align-items:flex-start}.cc-terms input{width:20px;height:20px;accent-color:#510a68;flex-shrink:0}.cc-floating{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:0;right:0;z-index:35;padding:8px 12px;background:#26083f;color:white;box-shadow:0 -4px 24px #26083f33}.cc-floating-inner{max-width:1200px;margin:auto}.cc-floating-row{display:flex;align-items:center;gap:8px}.cc-total-toggle{display:grid;text-align:left;margin-right:auto;min-width:0}.cc-total-toggle small{color:#ebd58a;font-size:10px}.cc-total-toggle strong{font-size:20px}.cc-gold-button,.cc-back-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px}.cc-gold-button{background:#d7b64b;color:#26083f}.cc-gold-button:disabled{opacity:.45;cursor:not-allowed}.cc-back-button{border:1px solid #d7b64b;color:#ebd58a}.cc-floating-breakdown{display:grid;gap:5px;padding:8px 0;max-height:30vh;overflow:auto}.cc-floating-breakdown div{display:flex;justify-content:space-between;font-size:13px}body:has(.cc-unified) a[aria-label="Contact Carnival Castle on WhatsApp"]{bottom:calc(160px + env(safe-area-inset-bottom))}@media(min-width:1280px){.cc-floating{bottom:0}.cc-unified{padding-bottom:100px}body:has(.cc-unified) a[aria-label="Contact Carnival Castle on WhatsApp"]{bottom:85px}}@media(max-width:380px){.cc-floating-row{gap:5px}.cc-gold-button,.cc-back-button{padding:8px;font-size:12px}.cc-total-toggle strong{font-size:17px}}
+/* Document-level booking controls: never trapped in the isolated FestivalPage. */
+.cc-unified{padding-bottom:12px!important}.cc-unified [id]{scroll-margin-top:12px;scroll-margin-bottom:125px}.cc-floating-spacer{pointer-events:none}.cc-floating.cc-floating-portal{position:fixed;inset:auto 0 calc(96px + env(safe-area-inset-bottom)) 0;z-index:45;background:transparent;padding:0 10px;box-shadow:none;pointer-events:none;isolation:isolate}.cc-floating-portal .cc-floating-inner{max-width:1200px;pointer-events:auto;background:linear-gradient(115deg,#26083f,#510a68);border:1px solid #d7b64b;border-radius:16px;padding:10px 12px;box-shadow:0 8px 32px #26083f55;color:white}.cc-floating-portal .cc-total-toggle small{display:flex;gap:4px;align-items:center}.cc-floating-portal .cc-floating-row>*{flex-shrink:0}.cc-floating-portal .cc-total-toggle{flex:1;flex-shrink:1}.cc-floating-portal .cc-gold-button{max-width:52%;white-space:normal;text-align:center}.cc-floating-portal button:focus-visible,.cc-floating-portal a:focus-visible{outline:2px solid #ebd58a;outline-offset:3px}.cc-floating-portal .cc-floating-breakdown{max-height:32dvh;overscroll-behavior:contain;border-bottom:1px solid #ebd58a44;margin-bottom:8px}.cc-floating-portal .cc-floating-breakdown b{color:#ebd58a}body:has(.cc-action-fixed) a[aria-label="Contact Carnival Castle on WhatsApp"]{display:none}@media(min-width:1280px){.cc-floating.cc-floating-portal{bottom:12px;padding:0 20px}}@media(max-width:380px){.cc-floating-portal .cc-floating-inner{padding:8px}.cc-floating-portal .cc-gold-button,.cc-floating-portal .cc-back-button{padding:8px 7px}.cc-floating-portal .cc-total-toggle small{font-size:9px}.cc-floating-portal .cc-total-toggle strong{font-size:16px}}
+
+/* Dock the booking controls at their natural position; float only before reaching it. */
+.cc-action-slot{--cc-safe-bottom:env(safe-area-inset-bottom,0px);margin-top:12px;min-width:0}.cc-floating.cc-action-docked{position:relative;inset:auto;z-index:auto;padding:0;pointer-events:auto}.cc-action-docked .cc-floating-inner{max-width:none;box-shadow:0 4px 16px #26083f22}.cc-floating.cc-action-fixed{position:fixed}.cc-action-fixed .cc-floating-inner{max-width:1200px} 
