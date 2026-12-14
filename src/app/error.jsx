@@ -13,3 +13,4 @@ export default function ErrorPage({ reset }) {
     </section>
   );
 }
+  

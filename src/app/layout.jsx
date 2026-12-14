@@ -8,7 +8,7 @@ import { CursorFollower } from "@/components/Global/Animations";
 import { BookingProvider } from "@/context/BookingContext";
 import { MessageCircle } from "lucide-react";
 import { site } from "@/data/site";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaPhone, FaWhatsapp } from "react-icons/fa";
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -42,12 +42,22 @@ export default function RootLayout({ children }) {
         </FestivalProvider>
         <ScrollReveal />
         <CursorFollower />
+        {/* WhatsApp Button */}
         <a
           href={site.whatsapp}
           aria-label="Contact Carnival Castle on WhatsApp"
-          className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] right-4 xl:bottom-5 xl:right-5 z-30 grid size-12 place-items-center rounded-full bg-green-700 text-white-text shadow-lg ring-2 ring-luxury-gold hover:bg-deep-purple"
+          className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] right-4 xl:bottom-5 xl:right-5 z-30 grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-luxury-gold hover:bg-[#128C7E] transition-colors duration-300"
         >
           <FaWhatsapp size={24} />
+        </a>
+
+        {/* Phone Button */}
+        <a
+          href={`tel:${site.phone}`}
+          aria-label="Call Carnival Castle"
+          className="fixed bottom-[calc(148px+env(safe-area-inset-bottom))] right-4 xl:bottom-[5.5rem] xl:right-5 z-30 grid size-12 place-items-center rounded-full bg-[#2563EB] text-white shadow-lg ring-2 ring-luxury-gold hover:bg-[#1D4ED8] transition-colors duration-300"
+        >
+          <FaPhone size={21} />
         </a>
       </body>
     </html>
