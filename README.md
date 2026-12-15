@@ -28,19 +28,19 @@ Carnival Castle is a responsive private theatre celebration website for Hyderaba
 
 ## 🌟 Features
 
-| Experience | Highlights |
-| --- | --- |
-| 🎬 Private theatres | Theatre listings, individual detail pages and direct booking |
-| 🎉 Celebrations | Occasion detail pages and personalisation fields |
-| 🎁 Packages | Feature bullet points, animated inclusion cards and optional extras |
-| 📣 Dynamic hero banners | Theatre, occasion, package, coupon and combined promotions |
-| ⚡ Quick Booking | Preselected offers and editable, expandable summary sections |
-| 🧭 Normal Booking | Eight guided steps, breadcrumbs and automatic section scrolling |
-| 🎟️ Discounts | Eligible coupon modal, referral redemption and reward points |
-| 👤 Customer profile | Local account preview, booking history and reward history |
-| 🎆 Animations | Festival scenes and 11 grand occasion/service entry animations |
-| 📱 Responsive UI | Adaptive layouts, mobile navigation and floating-to-docked actions |
-| 🔍 SEO | Route metadata, canonical URLs, sitemap and robots configuration |
+| Experience              | Highlights                                                          |
+| ----------------------- | ------------------------------------------------------------------- |
+| 🎬 Private theatres     | Theatre listings, individual detail pages and direct booking        |
+| 🎉 Celebrations         | Occasion detail pages and personalisation fields                    |
+| 🎁 Packages             | Feature bullet points, animated inclusion cards and optional extras |
+| 📣 Dynamic hero banners | Theatre, occasion, package, coupon and combined promotions          |
+| ⚡ Quick Booking        | Preselected offers and editable, expandable summary sections        |
+| 🧭 Normal Booking       | Eight guided steps, breadcrumbs and automatic section scrolling     |
+| 🎟️ Discounts            | Eligible coupon modal, referral redemption and reward points        |
+| 👤 Customer profile     | Local account preview, booking history and reward history           |
+| 🎆 Animations           | Festival scenes and 11 grand occasion/service entry animations      |
+| 📱 Responsive UI        | Adaptive layouts, mobile navigation and floating-to-docked actions  |
+| 🔍 SEO                  | Route metadata, canonical URLs, sitemap and robots configuration    |
 
 ## 🚀 Getting started
 
@@ -87,12 +87,12 @@ The floating Back/Continue/Payment bar docks into its original position when rea
 
 ### Standard theatre slots
 
-| Session | Time | Duration |
-| --- | --- | --- |
-| Morning | 9:00 AM – 12:00 PM | 3 hours |
-| Afternoon | 12:30 PM – 3:30 PM | 3 hours |
-| Evening | 4:00 PM – 7:00 PM | 3 hours |
-| Night | 7:30 PM – 10:30 PM | 3 hours |
+| Session   | Time               | Duration |
+| --------- | ------------------ | -------- |
+| Morning   | 9:00 AM – 12:00 PM | 3 hours  |
+| Afternoon | 12:30 PM – 3:30 PM | 3 hours  |
+| Evening   | 4:00 PM – 7:00 PM  | 3 hours  |
+| Night     | 7:30 PM – 10:30 PM | 3 hours  |
 
 Promotional configurations may specify a custom three-hour slot. No live availability is verified.
 
@@ -106,22 +106,22 @@ The existing festival theme selector, seasonal artwork and cinematic effects com
 
 Eleven standalone HTML/SVG/Canvas animations play over individual occasion and service pages with transparent backgrounds. The page remains scrollable and interactive; Skip Animation, reduced-motion handling and once-per-session playback are supported.
 
-| Occasion | Scene |
-| --- | --- |
-| 🎂 Birthday | Rising balloons, illuminated cake and confetti |
-| 💍 Anniversary | Golden rings, heart glow and rose petals |
-| 💖 Proposal | Proposal scene and opening ring box |
-| 🧸 Kids | Playful teddy bear, gifts and flying stars |
-| 👑 Bride-to-be | Sparkling tiara, diamonds and gold ribbons |
+| Occasion       | Scene                                          |
+| -------------- | ---------------------------------------------- |
+| 🎂 Birthday    | Rising balloons, illuminated cake and confetti |
+| 💍 Anniversary | Golden rings, heart glow and rose petals       |
+| 💖 Proposal    | Proposal scene and opening ring box            |
+| 🧸 Kids        | Playful teddy bear, gifts and flying stars     |
+| 👑 Bride-to-be | Sparkling tiara, diamonds and gold ribbons     |
 
-| Service | Scene |
-| --- | --- |
+| Service              | Scene                                                 |
+| -------------------- | ----------------------------------------------------- |
 | 🎥 Private Screening | Projector, rotating film reels and flying film strips |
-| 📸 Photography | Camera shutter, floating photographs and sparkles |
-| 🍿 Food & Beverages | Cascading popcorn and beverage artwork |
-| 🎊 Celebrations | Opening presents, party poppers and confetti |
-| 🧁 Cakes | Multi-layer cake assembly and decorations |
-| 💐 Bouquets | Blooming flowers and golden ribbons |
+| 📸 Photography       | Camera shutter, floating photographs and sparkles     |
+| 🍿 Food & Beverages  | Cascading popcorn and beverage artwork                |
+| 🎊 Celebrations      | Opening presents, party poppers and confetti          |
+| 🧁 Cakes             | Multi-layer cake assembly and decorations             |
+| 💐 Bouquets          | Blooming flowers and golden ribbons                   |
 
 Default durations are 8–10 seconds. Edit `src/data/pageAnimations.js` to enable or disable scenes, change durations or configure repeat playback. See `PAGE-ANIMATIONS.md` for installation and animation verification details.
 
@@ -134,29 +134,29 @@ Default durations are 8–10 seconds. Edit `src/data/pageAnimations.js` to enabl
 
 ### Current illustrative reward configuration
 
-| Rule | Value |
-| --- | --- |
-| Earning rate | 5% of payable amount |
-| Point value | ₹1 per point |
-| Maximum redemption | 500 points |
-| Eligibility | At least one prior completed booking |
+| Rule                      | Value                                |
+| ------------------------- | ------------------------------------ |
+| Earning rate              | 5% of payable amount                 |
+| Point value               | ₹1 per point                         |
+| Maximum redemption        | 500 points                           |
+| Eligibility               | At least one prior completed booking |
 | Returning account fixture | 500 points and one completed booking |
 
 `/login` provides fictional first-time and returning account previews. `/profile` displays booking history, balances, referral code, matching coupons and reward history. Successful simulated payments record earnings and redemptions once in the local ledger; failed payments do not permanently deduct points. Real customer identity, referrer earnings, refund policies and secure balances require backend integration.
 
 ## ⚙️ Configuration
 
-| File in `src/data/` | Purpose |
-| --- | --- |
-| `site.js` | Theatre, location, slot and extra-item data |
-| `packages.js` | Package features and inclusions |
-| `homeHeroes.js` | Banner media, content and promotional booking links |
-| `bookingOffers.js` | Campaign fields, locked selections, prices and validity |
-| `coupons.js` | Coupon discounts and eligibility |
-| `referrals.js` | Referral examples and rules |
-| `rewards.js` | Account fixtures and reward rules |
-| `festivalThemes.js` | Festival appearance and schedule |
-| `pageAnimations.js` | Page-entry scene settings |
+| File in `src/data/` | Purpose                                                 |
+| ------------------- | ------------------------------------------------------- |
+| `site.js`           | Theatre, location, slot and extra-item data             |
+| `packages.js`       | Package features and inclusions                         |
+| `homeHeroes.js`     | Banner media, content and promotional booking links     |
+| `bookingOffers.js`  | Campaign fields, locked selections, prices and validity |
+| `coupons.js`        | Coupon discounts and eligibility                        |
+| `referrals.js`      | Referral examples and rules                             |
+| `rewards.js`        | Account fixtures and reward rules                       |
+| `festivalThemes.js` | Festival appearance and schedule                        |
+| `pageAnimations.js` | Page-entry scene settings                               |
 
 ### Connect a hero banner to a campaign
 
@@ -168,12 +168,12 @@ An offer can combine theatre, occasion, package, location, date, slot, guests an
 
 ## 🎨 Brand identity
 
-| Colour | Hex |
-| --- | --- |
+| Colour       | Hex       |
+| ------------ | --------- |
 | Royal Purple | `#510A68` |
-| Deep Purple | `#26083F` |
-| Luxury Gold | `#D7B64B` |
-| Light Gold | `#EBD58A` |
+| Deep Purple  | `#26083F` |
+| Luxury Gold  | `#D7B64B` |
+| Light Gold   | `#EBD58A` |
 
 ## 📁 Project structure
 

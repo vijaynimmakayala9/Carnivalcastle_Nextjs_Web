@@ -1,7 +1,7 @@
 // All scenes are self-contained HTML files under public/animations.
 export const pageAnimationConfig = {
   enabled: true,
-  oncePerSession: true,
+  oncePerSession: false,
   showSkip: true,
 };
 export const pageAnimations = {
