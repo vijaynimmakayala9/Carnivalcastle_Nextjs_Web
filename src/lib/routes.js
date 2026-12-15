@@ -46,7 +46,6 @@ export const bookingRoutes = [
   "/occassions",
   "/cakescomponent",
   "/addonscomponent",
-  "/food",
   "/bookingsummary",
   "/checkout",
   "/comboform",

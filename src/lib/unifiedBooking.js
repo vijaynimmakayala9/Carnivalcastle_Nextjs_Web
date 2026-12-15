@@ -1,4 +1,7 @@
 import { demo, occasions, theaters } from "../data/site.js";
+import { findOffer } from "../data/bookingOffers.js";
+import { coupons } from "../data/coupons.js";
+import { day } from "./bookingPromotions.js";
 import { validate } from "./booking.js";
 export const flow = [
   ["/booknow", "Venue"],
@@ -7,7 +10,6 @@ export const flow = [
   ["/occassions", "Occasion"],
   ["/basicplan", "Package"],
   ["/cakescomponent", "Cake"],
-  ["/food", "Food"],
   ["/addonscomponent", "Add-ons"],
   ["/bookingsummary", "Summary"],
 ];
@@ -16,8 +18,8 @@ export const includedIds = (plan) => [
   "photo",
   ...(plan === "Standard" ? ["cake"] : ["custom-cake", "bouquet"]),
 ];
-export function entryPatch(params) {
-  const v = { mode: "basic" };
+export function entryPatch(params, date = day()) {
+  const v = { mode: "basic", bookingType: "quick" };
   const plan = params.get("plan"),
     theatre = params.get("theatre"),
     occasion = params.get("occasion"),
@@ -47,6 +49,36 @@ export function entryPatch(params) {
   if (source === "addons") {
     v.entryPoint = "addons";
     v.entryPage = "/addons";
+  }
+  const coupon = coupons.find(
+    (c) =>
+      c.enabled !== false && c.code === params.get("coupon")?.toUpperCase(),
+  );
+  if (coupon) {
+    v.coupon = coupon.code;
+    for (const [k, val] of Object.entries(coupon.fields || {}))
+      if (typeof val === "string") v[k] = val;
+    v.entryPoint = "coupon";
+    v.entryPage = "/";
+  }
+  const offer = findOffer(params.get("offer"));
+  if (
+    offer &&
+    (!offer.fields.date || offer.fields.date >= date) &&
+    (!offer.start || date >= offer.start) &&
+    (!offer.end || date <= offer.end)
+  ) {
+    Object.assign(v, offer.fields, {
+      offerId: offer.id,
+      entryPoint: "hero",
+      entryPage: "/",
+    });
+    if (offer.coupon) v.coupon = offer.coupon;
+    if (offer.extras) v.extras = offer.extras;
+  }
+  if (source === "hero") {
+    v.entryPoint = "hero";
+    v.entryPage = "/";
   }
   return v;
 }

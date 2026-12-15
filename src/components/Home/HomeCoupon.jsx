@@ -11,12 +11,14 @@ import {
   ChevronRight,
   Info,
 } from "lucide-react";
+import Link from "next/link";
+import { coupons as couponRules } from "@/data/coupons";
 import CopyCoupon from "./CopyCoupon";
 import {
   FestivalSection,
   FestivalAccent,
 } from "@/components/Global/FestivalExperience";
-const coupons = [
+const couponArtwork = [
   {
     id: 1,
     title: "Celebration Gift",
@@ -93,6 +95,28 @@ const coupons = [
     },
   },
 ];
+const coupons = [
+  ...couponArtwork,
+  {
+    ...couponArtwork[0],
+    id: 6,
+    code: "IRIS100",
+    title: "Iris Theatre Exclusive",
+    description: "Save on your Iris Theatre celebration.",
+    category: "Theatre offer",
+  },
+]
+  .filter((c) =>
+    couponRules.some((r) => r.code === c.code && r.enabled !== false),
+  )
+  .map((c) => {
+    const r = couponRules.find((r) => r.code === c.code);
+    return {
+      ...c,
+      title: r.title,
+      amount: r.amount ? `₹${r.amount}` : `${r.percent}%`,
+    };
+  });
 export default function HomeCoupon() {
   const carouselRef = useRef(null);
   const cardRefs = useRef([]);
@@ -340,8 +364,14 @@ export default function HomeCoupon() {
                         accent={coupon.colors.accent}
                       />
                     </div>
+                    <Link
+                      href={`/bookingsummary?source=coupon&coupon=${encodeURIComponent(coupon.code)}`}
+                      className="cc-gold-button mt-2 w-full"
+                    >
+                      Book with this coupon
+                    </Link>
                     <p className="mt-3 text-[10px] text-[var(--coupon-secondary)]/80">
-                      Sample voucher · Not redeemable
+                      Illustrative offer · No real redemption
                     </p>
                   </div>
                 </article>

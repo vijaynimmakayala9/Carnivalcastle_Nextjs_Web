@@ -121,8 +121,6 @@ export const demo = {
   extras: [
     { id: "cake", name: "Regular cake", group: "cake", price: 499 },
     { id: "custom-cake", name: "Custom cake", group: "cake", price: 799 },
-    { id: "food", name: "Snack combo", group: "food", price: 299 },
-    { id: "beverage", name: "Beverage", group: "food", price: 99 },
     { id: "bouquet", name: "Rose bouquet", group: "addon", price: 399 },
     { id: "photo", name: "Photography", group: "addon", price: 599 },
     { id: "fog", name: "Fog entry", group: "addon", price: 299 },

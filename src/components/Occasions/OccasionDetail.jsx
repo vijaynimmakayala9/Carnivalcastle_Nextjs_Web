@@ -70,7 +70,7 @@ function Hero({ title, description, image, slug, home = false }) {
             <CTA
               href={
                 slug
-                  ? `/booknow?occasion=${encodeURIComponent(slug)}`
+                  ? `/bookingsummary?occasion=${encodeURIComponent(slug)}`
                   : "/booknow"
               }
               magnetic

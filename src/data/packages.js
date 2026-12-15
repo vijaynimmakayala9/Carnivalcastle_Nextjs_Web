@@ -3,6 +3,14 @@ export const packages = [
     id: 1,
     title: "Standard",
     tag: "Cake, lights & dreamy décor.",
+    features: [
+      "Theatre + Decoration",
+      "Fog Entry (1 Pot)",
+      "HBD with Rose Petals",
+      "Rose",
+      "Regular Cake – ½ kg",
+      "Photography (15 Mins)",
+    ],
     includes: [
       "Theatre + Decoration",
       "Fog Entry (1 Pot)",
@@ -23,6 +31,14 @@ export const packages = [
     id: 2,
     title: "Special",
     tag: "Full royal vibes, grandest experience.",
+    features: [
+      "Theatre + Decoration",
+      "Fog Entry (1 Pot)",
+      "Rose Bouquet (6 Roses)",
+      "Customisation Cake (1 kg)",
+      "Photography (30 Mins)",
+      "Cold Fire Entry (4 pcs)",
+    ],
     includes: [
       "Theatre + Decoration",
       "Fog Entry (1 Pot)",
@@ -44,6 +60,15 @@ export const packages = [
     id: 3,
     title: "Premium",
     tag: "More guests, more glam, all-in.",
+    features: [
+      "Theatre + Decoration",
+      "Rose Bouquet (12 Roses)",
+      "Customisation Cake (1 kg)",
+      "Photography (30 Mins)",
+      "Cold Fire Entry (6 pcs)",
+      "Videography (1-Min Reel)",
+      "Hall Fog (4 Pots)",
+    ],
     includes: [
       "Theatre + Decoration",
       "Fog Entry (1 Pot)",

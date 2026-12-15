@@ -7,7 +7,6 @@ import {
   Cake,
   Camera,
   Check,
-  Coffee,
   Flower2,
   Gift,
   Minus,
@@ -15,7 +14,6 @@ import {
   ShoppingBag,
   Sparkles,
   Ticket,
-  Utensils,
   Info,
 } from "lucide-react";
 import LogoLoader from "@/components/Global/LogoLoader";
@@ -36,13 +34,6 @@ const categories = [
     colors: "from-[#672B51] to-[#A65C83]",
   },
   {
-    id: "food",
-    title: "Food & beverages",
-    subtitle: "Enjoy something delicious",
-    icon: Utensils,
-    colors: "from-[#543022] to-[#966446]",
-  },
-  {
     id: "addon",
     title: "Celebration add-ons",
     subtitle: "Make your moment extra special",
@@ -53,8 +44,6 @@ const categories = [
 const productIcons = {
   cake: Cake,
   "custom-cake": Cake,
-  food: Utensils,
-  beverage: Coffee,
   bouquet: Flower2,
   photo: Camera,
   fog: Sparkles,
@@ -311,7 +300,7 @@ function Price({ state, selected, count }) {
           </p>
         </div>
         <Link
-          href="/booknow?source=addons"
+          href="/bookingsummary?source=addons"
           className={`${buttonBase} mt-3 w-full bg-linear-to-r from-[#D7B64B] via-[#F5E4A5] to-[#D7B64B] text-deep-purple hover:shadow-md`}
         >
           Start booking <ArrowRight size={18} />
@@ -422,10 +411,10 @@ export default function AddOns({ selectedTheatre } = {}) {
               <ArrowLeft size={17} /> Back to packages
             </Link>
             <Link
-              href="/booknow?source=addons"
+              href="/bookingsummary?source=addons"
               className={`${buttonBase} bg-royal-purple text-white-text hover:bg-deep-purple`}
             >
-              Combo booking <ArrowRight size={17} />
+              Quick booking <ArrowRight size={17} />
             </Link>
           </div>
         </div>

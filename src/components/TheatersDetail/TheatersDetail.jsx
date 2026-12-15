@@ -8,7 +8,7 @@ export default async function TheatersDetail({ params }) {
   const t = theaters.find((x) => x.slug === slug);
   if (!t) notFound();
   const a = getTheatreArtwork(t.name),
-    book = "/booknow?source=theatre&theatre=" + slug;
+    book = "/bookingsummary?source=theatre&theatre=" + slug;
   return (
     <>
       <section className="bg-deep-purple text-white">

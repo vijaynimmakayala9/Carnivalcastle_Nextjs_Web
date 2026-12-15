@@ -1,3 +1,4 @@
+import { findOffer } from "@/data/bookingOffers";
 import { demo, locations, theaters } from "@/data/site";
 import { today, getSlotDetails } from "@/lib/booking";
 import {
@@ -39,7 +40,17 @@ function Guests({ state, patch }) {
     </div>
   );
 }
-export function Theatre({ state, patch }) {
+export function Theatre({ state, patch, locked = [] }) {
+  const offerSlot = findOffer(state.offerId)?.fields.slot;
+  const slots = [
+    ...new Set([
+      ...demo.slots,
+      ...(offerSlot &&
+      getSlotDetails(offerSlot, state.offerId)?.duration === 180
+        ? [offerSlot]
+        : []),
+    ]),
+  ];
   return (
     <div className="cc-collections">
       <h2 id="theatre" className="cc-step-heading">
@@ -57,6 +68,7 @@ export function Theatre({ state, patch }) {
               type="button"
               key={t.slug}
               aria-pressed={state.theatre === t.slug}
+              disabled={locked.includes("theatre") && state.theatre !== t.slug}
               className="cc-theatre"
               onClick={() =>
                 patch(
@@ -95,17 +107,22 @@ export function Theatre({ state, patch }) {
           Choose your 3-hour time slot
         </legend>
         <p id="cc-slot-note" className="cc-slot-note">
-          Each slot includes three hours, with a 30-minute gap between sessions.
+          Standard slots include three hours, with a 30-minute gap between
+          sessions.
         </p>
         <div className="cc-slot-grid">
-          {demo.slots.map((slot) => {
-            const { start, end } = getSlotDetails(slot);
+          {slots.map((slot) => {
+            const { start, end, overnight } = getSlotDetails(
+              slot,
+              state.offerId,
+            );
             const selected = state.slot === slot;
             return (
               <button
                 type="button"
                 key={slot}
                 aria-pressed={selected}
+                disabled={locked.includes("slot") && !selected}
                 onClick={() => patch({ slot }, "guests")}
               >
                 <span className="cc-slot-meta">
@@ -124,7 +141,13 @@ export function Theatre({ state, patch }) {
                   <span aria-hidden="true">–</span>
                   <span>{end}</span>
                 </span>
-                <span className="cc-slot-caption">Same day</span>
+                <span className="cc-slot-caption">
+                  {overnight
+                    ? "Ends next day"
+                    : demo.slots.includes(slot)
+                      ? "Same day"
+                      : "Offer slot"}
+                </span>
               </button>
             );
           })}
@@ -134,9 +157,9 @@ export function Theatre({ state, patch }) {
     </div>
   );
 }
-export function Venue({ state, patch, includeTheatre = false }) {
+export function Venue({ state, patch, includeTheatre = false, locked = [] }) {
   const dates = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date();
+    const d = new Date(today() + "T12:00:00");
     d.setDate(d.getDate() + i);
     return {
       value: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
@@ -186,6 +209,7 @@ export function Venue({ state, patch, includeTheatre = false }) {
             type="button"
             key={d.value}
             aria-pressed={state.date === d.value}
+            disabled={locked.includes("date") && state.date !== d.value}
             onClick={() =>
               patch({
                 date: d.value,
@@ -204,6 +228,7 @@ export function Venue({ state, patch, includeTheatre = false }) {
         <input
           type="date"
           min={today()}
+          disabled={locked.includes("date")}
           value={state.date}
           onChange={(e) =>
             patch({

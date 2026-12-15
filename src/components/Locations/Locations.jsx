@@ -65,7 +65,7 @@ export default function Locations() {
                     </Link>
                     <Link
                       className="rounded-lg bg-luxury-gold p-3 text-center text-sm font-bold text-deep-purple"
-                      href={"/booknow?source=theatre&theatre=" + t.slug}
+                      href={"/bookingsummary?source=theatre&theatre=" + t.slug}
                     >
                       Book now
                     </Link>

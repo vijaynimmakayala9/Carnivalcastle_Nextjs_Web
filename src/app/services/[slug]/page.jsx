@@ -1,3 +1,4 @@
+import PageEntryAnimation from "@/components/Global/PageEntryAnimation";
 import { notFound } from "next/navigation";
 import ServiceDetail from "@/components/OurServices/ServiceDetail";
 import {
@@ -99,6 +100,7 @@ export default async function Page({ params }) {
         }}
       />
       <ServiceDetail service={service} />
+      <PageEntryAnimation key={slug} category="services" slug={slug} />
     </>
   );
 }

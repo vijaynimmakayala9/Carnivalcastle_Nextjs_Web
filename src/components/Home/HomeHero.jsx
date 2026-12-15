@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -16,6 +16,12 @@ import {
   ChevronRight,
   Play,
   Pause,
+  CalendarDays,
+  Clock,
+  Ticket,
+  Gift,
+  Heart,
+  Layers,
 } from "lucide-react";
 import { MagneticButton, MouseParallax } from "@/components/Global/Animations";
 import {
@@ -24,9 +30,17 @@ import {
   FestivalBadge,
   FestivalStripe,
 } from "@/components/Global/FestivalExperience";
-import { heroConfig, homeHeroes } from "@/data/homeHeroes";
+import { heroConfig, getHomeHeroes } from "@/data/homeHeroes";
+import { day } from "@/lib/bookingPromotions";
 
-const heroes = homeHeroes.filter((hero) => hero.enabled !== false);
+const promoIcons = {
+  theatre: Film,
+  date: CalendarDays,
+  slot: Clock,
+  occasion: Heart,
+  plan: Layers,
+  coupon: Ticket,
+};
 
 const heroStyles = `
 @keyframes ccHeroReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -235,7 +249,32 @@ function HeroContent({ hero, centered = false, first = false }) {
           {hero.description}
         </p>
       )}
+      {hero.promo && (
+        <div
+          className={`cc-hero-reveal mt-3 flex flex-wrap gap-1.5 ${justify}`}
+          style={{ "--delay": "170ms" }}
+        >
+          {hero.promo.details.map(({ type, label }) => {
+            const Icon = promoIcons[type] || Gift;
+            return (
+              <span
+                key={type}
+                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-xl border border-light-gold/35 bg-[#26083F]/70 px-2.5 py-2 text-[11px] font-semibold leading-snug text-light-gold sm:text-xs"
+              >
+                <Icon size={14} className="shrink-0" />
+                <span className="break-words">{label}</span>
+              </span>
+            );
+          })}
+        </div>
+      )}
       <HeroButtons buttons={hero.buttons} centered={centered} />
+      {hero.promo && (
+        <p className="mt-2 text-[11px] leading-relaxed text-white/75 sm:text-xs">
+          Illustrative offers and pricing. Availability and final price require
+          confirmation.
+        </p>
+      )}
       {hero.secondaryLink && (
         <div className={`mt-3 flex ${justify}`}>
           <Link
@@ -391,10 +430,10 @@ function HeroSlide({ hero, playing, first, sizing = false }) {
           style={{
             background: centered
               ? `rgba(25,5,41,${hero.overlayOpacity ?? 0.65})`
-              : `linear-gradient(90deg,rgba(25,5,41,.96),rgba(25,5,41,${hero.overlayOpacity ?? 0.65}) 65%,rgba(25,5,41,.35))`,
+              : `linear-gradient(90deg,rgba(25,5,41,.96),rgba(25,5,41,${hero.overlayOpacity ?? 0.65}) 65%,rgba(25,5,41,.55))`,
           }}
         />
-        <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8">
+        <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-6 pt-16 sm:px-8 sm:py-12">
           <div className={centered ? "mx-auto max-w-4xl" : "max-w-2xl"}>
             <HeroContent hero={hero} centered={centered} first={first} />
           </div>
@@ -418,6 +457,20 @@ function HeroSlide({ hero, playing, first, sizing = false }) {
 
 export default function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [campaignDate, setCampaignDate] = useState("");
+  const heroes = useMemo(() => getHomeHeroes(campaignDate), [campaignDate]);
+  useEffect(() => {
+    const refresh = () => setCampaignDate(day());
+    refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
   const [autoPlay, setAutoPlay] = useState(heroConfig.autoPlay);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -429,7 +482,10 @@ export default function HomeHero() {
   const elapsedRef = useRef(0);
   const touchRef = useRef(null);
   const total = heroes.length;
-  const hero = heroes[activeIndex];
+  const hero = heroes[activeIndex] || heroes[0];
+  useEffect(() => {
+    if (activeIndex >= total) setActiveIndex(0);
+  }, [activeIndex, total]);
   const duration = Math.max(
     1000,
     hero?.duration || heroConfig.duration || 7000,
@@ -654,6 +710,35 @@ export default function HomeHero() {
           )}
         </div>
 
+        {heroConfig.showPagination && total > 1 && (
+          <div
+            className="flex flex-col items-center gap-0.5 bg-[#26083F] px-2 pb-1 sm:flex-row sm:justify-center sm:gap-3"
+            aria-label="Choose hero banner"
+          >
+            <div
+              className="flex max-w-full flex-wrap items-center justify-center"
+              aria-label="Banner navigation"
+            >
+              {heroes.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-label={`Show ${item.label}`}
+                  aria-current={i === activeIndex ? "true" : undefined}
+                  onClick={() => goTo(i)}
+                  className="grid h-8 w-6 shrink-0 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-light-gold sm:w-8"
+                >
+                  <span
+                    className={`h-1.5 rounded-full transition-all motion-reduce:transition-none ${i === activeIndex ? "w-4 bg-light-gold" : "w-1.5 bg-white/35 hover:bg-light-gold"}`}
+                  />
+                </button>
+              ))}
+            </div>
+            <p className="text-center text-[10px] font-medium text-light-gold sm:text-xs">
+              {activeIndex + 1} / {total} · {hero.label}
+            </p>
+          </div>
+        )}
         <FestivalStripe />
       </section>
     </MouseParallax>

@@ -1,216 +1,228 @@
-# Carnival Castle — Next.js Frontend
+<div align="center">
 
-A responsive website for Carnival Castle's private theatre celebrations in Hyderabad, built with Next.js App Router, React, JavaScript and Tailwind CSS. The project combines theatre discovery, celebration packages, occasion and service pages, festival experiences and a unified nine-step booking journey.
+# 👑 Carnival Castle
 
-> **Project status:** Frontend-only implementation using sample business data. Booking, pricing, availability, customer profiles and payment outcomes are not connected to a live booking system. No real payments or reservations are processed.
+### Private Theatre Celebrations · Hyderabad
 
-## Technology stack
+![Animated Carnival Castle introduction](https://readme-typing-svg.demolab.com?font=Outfit&weight=600&size=22&duration=2800&pause=1000&color=D7B64B&center=true&vCenter=true&width=600&lines=Your+Celebration.+Your+Private+Cinema.;Celebrate+Every+Special+Moment;Book+From+Anywhere;Discover+Grand+Festival+Experiences)
 
-- Next.js 16 — App Router and legacy route redirects
-- React 19 — JavaScript / JSX
-- Tailwind CSS 4 — responsive layouts and shared design tokens
-- Lucide React and React Icons — interface icons
-- React Context and sessionStorage — booking and festival state
-- Node.js built-in test runner — logic and static source checks
+![Next.js 16](https://img.shields.io/badge/Next.js-16-26083F?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-510A68?style=for-the-badge&logo=react&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-26083F?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ESNext-D7B64B?style=for-the-badge&logo=javascript&logoColor=26083F)
+![Frontend preview](https://img.shields.io/badge/Status-Frontend_Preview-510A68?style=flat-square)
 
-## Getting started
+**Celebrate in style. Book with ease. Create unforgettable memories.**
 
-### Requirements
+[Features](#-features) · [Getting started](#-getting-started) · [Booking](#-booking-experiences) · [Animations](#-animation-experience) · [Configuration](#-configuration) · [Testing](#-testing--release-checks)
 
-- Node.js 20.9 or later (Node.js 22 recommended)
-- npm
+</div>
 
-Extract the project ZIP and open the directory containing `package.json`.
+---
 
-```bash
-npm install
+## ✨ About
+
+Carnival Castle is a responsive private theatre celebration website for Hyderabad, built with Next.js 16 App Router, React 19, JavaScript/JSX, Tailwind CSS 4, Lucide React and React Icons. It combines a premium purple-and-gold design with immersive festival experiences and a unified booking system.
+
+> **Frontend preview only:** Prices, availability, offers, accounts, rewards and payment outcomes are illustrative. No real reservations, authentication or payments are connected. Use fictional customer information only. Preview booking and account data are stored in sessionStorage in the current browser tab.
+
+## 🌟 Features
+
+| Experience | Highlights |
+| --- | --- |
+| 🎬 Private theatres | Theatre listings, individual detail pages and direct booking |
+| 🎉 Celebrations | Occasion detail pages and personalisation fields |
+| 🎁 Packages | Feature bullet points, animated inclusion cards and optional extras |
+| 📣 Dynamic hero banners | Theatre, occasion, package, coupon and combined promotions |
+| ⚡ Quick Booking | Preselected offers and editable, expandable summary sections |
+| 🧭 Normal Booking | Eight guided steps, breadcrumbs and automatic section scrolling |
+| 🎟️ Discounts | Eligible coupon modal, referral redemption and reward points |
+| 👤 Customer profile | Local account preview, booking history and reward history |
+| 🎆 Animations | Festival scenes and 11 grand occasion/service entry animations |
+| 📱 Responsive UI | Adaptive layouts, mobile navigation and floating-to-docked actions |
+| 🔍 SEO | Route metadata, canonical URLs, sitemap and robots configuration |
+
+## 🚀 Getting started
+
+**Requirements:** Node.js 20.9+ (Node 22 recommended) and npm.
+
+```sh
+npm ci
+npm test
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-No backend credentials or database are required for the current implementation. An internet connection is required to install dependencies and load externally hosted media. A `package-lock.json` is included; use `npm ci` for reproducible installations if the lockfile is in sync with `package.json`.
+The existing lockfile is retained. No database, API credentials or additional dependencies are required for the frontend preview. If using a source-only archive, merge the unchanged `public` media from your existing project, preserving the new `public/animations` folder.
 
-### Available commands
+## 🎟️ Booking experiences
 
-| Command         | Purpose                                        |
-| --------------- | ---------------------------------------------- |
-| `npm run dev`   | Start the development server                   |
-| `npm test`      | Run Node.js logic and static checks            |
-| `npm run lint`  | Run ESLint                                     |
-| `npm run build` | Build the production application               |
-| `npm run start` | Serve the application after a successful build |
-
-## Website features
-
-- Responsive desktop header, mobile navigation and festival theme selector.
-- Configurable homepage hero slides, celebration video carousel, theatre collection, package cards, coupons, occasion gallery, services, booking journey, gallery, customer stories and enquiry sections.
-- Theatre listing and individual theatre pages with images, theme information and direct booking entry points.
-- Dynamic occasion and service detail routes.
-- Shared package cards, mosaic gallery, logo loader and scroll-reveal effects.
-- Public contact and WhatsApp links, profile preview, FAQs, reviews and blog routes.
-- Purple and gold brand identity with festival-specific navigation colours, decorative artwork and effects.
-- Metadata, canonical URLs, structured data, sitemap, robots rules and error/loading/404 screens.
-
-## Unified booking flow
-
-All booking steps share one `BookingContext` and use the same booking components and price calculations.
-
-| Step                 | Route               | Purpose                                                                                    |
-| -------------------- | ------------------- | ------------------------------------------------------------------------------------------ |
-| 1. Venue             | `/booknow`          | Select location and date                                                                   |
-| 2. Theatre & Slot    | `/bookingdetails`   | Select theatre, time slot and guest count                                                  |
-| 3. Customer Details  | `/customer-details` | Customer name, mobile number and optional email                                            |
-| 4. Occasion          | `/occassions`       | Occasion and celebration person's name; second partner name for anniversaries              |
-| 5. Package           | `/basicplan`        | Select a plan, review inclusions and add optional extras                                   |
-| 6. Cake              | `/cakescomponent`   | Choose additional cakes and quantities                                                     |
-| 7. Food              | `/food`             | Choose food and beverages                                                                  |
-| 8. Add-ons           | `/addonscomponent`  | Choose celebration extras                                                                  |
-| 9. Summary & Payment | `/bookingsummary`   | Review selections, edit details, apply coupon, accept terms and initiate simulated payment |
-
-### Booking behaviour
-
-- Direct booking and entry links from theatre, occasion, package and add-on pages converge into the main flow. Recognised query parameters preselect the relevant theatre, occasion or package; add-on quantities use the shared booking state.
-- Previous selections persist during navigation and reloads in the same browser tab.
-- The booking records the website name, domain, booking source and entry point internally.
-- Package inclusions are displayed separately; selected extra quantities are charged as additional items. The current inclusion mapping is sample configuration and must be reconciled with approved package entitlements before live use.
-- The shared booking progress component tracks the nine steps. Selection actions and validation can scroll to relevant sections.
-- The floating action bar displays the estimated total, expandable breakdown and Back/Continue actions. It is designed to dock at its reserved position near the end of the booking content and float again when that position moves below the viewport.
-- The summary replaces the separate checkout step. Terms acceptance is required before simulated payment.
-- The sample coupon `DEMO300` applies a discount of up to ₹300 under the current pricing rules.
-
-### Compatibility routes
-
-The old `/checkout` route redirects to `/bookingsummary`. The legacy `/comboform`, `/combooccassions`, `/comboplans` and `/combobooking` routes redirect to `/booknow`, preserving string query parameters. The original standalone components for those flows have been removed.
-
-Payment outcome routes remain available:
-
-- `/payment-processing`
-- `/payment-success`
-- `/payment-fail`
-
-## Festival experience
-
-The header theme selector provides twelve themes: Royal Classic, Sankranti, Holi, Ugadi, Eid, Ganesh Chaturthi, Dussehra, Diwali, Christmas, Raksha Bandhan, Valentine's Day and New Year.
-
-Theme selection is retained in the current browser session. Festival settings control greetings, navigation colours, accents, decorative motifs and the homepage's animated festival scenes. The effects toggle and reduced-motion preferences govern applicable animations.
-
-### Theme configuration
-
-Edit `src/data/festivalThemes.js`:
-
-- `defaultTheme`: fallback theme (`royal`).
-- `fixedTheme`: set a theme key to force a default, or `null` for automatic scheduling.
-- `allowPreview`: enable or disable visitor theme selection.
-- `timezone`: `Asia/Kolkata`.
-- `schedule`: approved inclusive campaign date ranges in `YYYY-MM-DD` format; the first matching range wins.
-
-The default schedule is empty. For example, an approved Christmas campaign could be configured as:
-
-```js
-{ theme: 'christmas', start: '2026-12-20', end: '2026-12-26' }
+```mermaid
+flowchart TD
+    A[Book Now] --> B[Venue and date]
+    B --> C[Theatre, slot and guests]
+    C --> D[Customer details]
+    D --> E[Occasion and special person]
+    E --> F[Package and inclusions]
+    F --> G[Cake]
+    G --> H[Add-ons]
+    H --> I[Booking summary]
+    Q[Quick Booking] --> P[Theatre / Occasion / Package / Hero / Coupon / Add-ons]
+    P --> I
+    I --> J[Complete or edit selections]
+    J --> K[Coupon OR reward points]
+    K --> L[Eligible referral and terms]
+    L --> M[Simulated payment]
+    M --> N[Success / Processing / Failed]
+    classDef brand fill:#510A68,stroke:#D7B64B,color:#FFFFFF;
+    classDef gold fill:#D7B64B,stroke:#510A68,color:#26083F;
+    class A,Q,I brand;
+    class M gold;
 ```
 
-This is an illustrative campaign window, not a calendar calculation.
+Normal Booking uses eight individual steps. Quick Booking opens `/bookingsummary` with the relevant selections prefilled; remaining selections can be completed without leaving the summary. Both share booking state, validation, pricing and payment simulation.
 
-Use `src/data/festivalDesigns.js` for visual presets, `festivalEffects.js` for decorative effects and `festivalAnimations.js` for self-contained festival animation scenes. The shared animation player is in `src/components/Global/FestivalAnimation.jsx`.
+The floating Back/Continue/Payment bar docks into its original position when reached, rather than covering the footer. Food selection and separate Checkout are removed from booking; `/food`, `/checkout` and legacy Combo URLs redirect for compatibility. Public food service information remains available.
 
-## Brand colours
+### Standard theatre slots
 
-| Token        | Hex       |
-| ------------ | --------- |
+| Session | Time | Duration |
+| --- | --- | --- |
+| Morning | 9:00 AM – 12:00 PM | 3 hours |
+| Afternoon | 12:30 PM – 3:30 PM | 3 hours |
+| Evening | 4:00 PM – 7:00 PM | 3 hours |
+| Night | 7:30 PM – 10:30 PM | 3 hours |
+
+Promotional configurations may specify a custom three-hour slot. No live availability is verified.
+
+## 🎆 Animation experience
+
+### Festival themes
+
+The existing festival theme selector, seasonal artwork and cinematic effects complement the Royal Classic brand. Manage themes and campaign dates in `src/data/festivalThemes.js`.
+
+### Grand page-entry animations
+
+Eleven standalone HTML/SVG/Canvas animations play over individual occasion and service pages with transparent backgrounds. The page remains scrollable and interactive; Skip Animation, reduced-motion handling and once-per-session playback are supported.
+
+| Occasion | Scene |
+| --- | --- |
+| 🎂 Birthday | Rising balloons, illuminated cake and confetti |
+| 💍 Anniversary | Golden rings, heart glow and rose petals |
+| 💖 Proposal | Proposal scene and opening ring box |
+| 🧸 Kids | Playful teddy bear, gifts and flying stars |
+| 👑 Bride-to-be | Sparkling tiara, diamonds and gold ribbons |
+
+| Service | Scene |
+| --- | --- |
+| 🎥 Private Screening | Projector, rotating film reels and flying film strips |
+| 📸 Photography | Camera shutter, floating photographs and sparkles |
+| 🍿 Food & Beverages | Cascading popcorn and beverage artwork |
+| 🎊 Celebrations | Opening presents, party poppers and confetti |
+| 🧁 Cakes | Multi-layer cake assembly and decorations |
+| 💐 Bouquets | Blooming flowers and golden ribbons |
+
+Default durations are 8–10 seconds. Edit `src/data/pageAnimations.js` to enable or disable scenes, change durations or configure repeat playback. See `PAGE-ANIMATIONS.md` for installation and animation verification details.
+
+## 🎁 Offers, referrals & rewards
+
+- **Coupons:** The summary displays matching coupons in a modal. Eligibility is rechecked when selections change.
+- **Reward points:** Login is required. Active booking selections are restored after login. Redemption is available from the second eligible booking onwards.
+- **Referral:** Enter a friend's referral code at the summary. The local preview includes self-referral checks.
+- **Discount rules:** A coupon and reward points cannot be redeemed together. Referral combinations depend on configured offer rules. Discounts cannot exceed the subtotal.
+
+### Current illustrative reward configuration
+
+| Rule | Value |
+| --- | --- |
+| Earning rate | 5% of payable amount |
+| Point value | ₹1 per point |
+| Maximum redemption | 500 points |
+| Eligibility | At least one prior completed booking |
+| Returning account fixture | 500 points and one completed booking |
+
+`/login` provides fictional first-time and returning account previews. `/profile` displays booking history, balances, referral code, matching coupons and reward history. Successful simulated payments record earnings and redemptions once in the local ledger; failed payments do not permanently deduct points. Real customer identity, referrer earnings, refund policies and secure balances require backend integration.
+
+## ⚙️ Configuration
+
+| File in `src/data/` | Purpose |
+| --- | --- |
+| `site.js` | Theatre, location, slot and extra-item data |
+| `packages.js` | Package features and inclusions |
+| `homeHeroes.js` | Banner media, content and promotional booking links |
+| `bookingOffers.js` | Campaign fields, locked selections, prices and validity |
+| `coupons.js` | Coupon discounts and eligibility |
+| `referrals.js` | Referral examples and rules |
+| `rewards.js` | Account fixtures and reward rules |
+| `festivalThemes.js` | Festival appearance and schedule |
+| `pageAnimations.js` | Page-entry scene settings |
+
+### Connect a hero banner to a campaign
+
+```js
+booking: { offer: 'iris-session', label: 'Book this offer' }
+```
+
+An offer can combine theatre, occasion, package, location, date, slot, guests and extra quantities. Fixed promotional pricing uses `priceAppliesTo` (`theatre`, `package` or `theatre-package`). Arbitrary URL prices are ignored. Date-specific expired offers are rejected at entry and hidden at hero initialization. Configure a campaign before publishing it; the sample Iris offer is ₹1,999 for theatre plus Standard package on 20 December 2026, with additional extras and guests charged separately. The sample fixed offer blocks additional discounts. `DEMO300` remains for compatibility; `FEST15` is disabled pending approved dates.
+
+## 🎨 Brand identity
+
+| Colour | Hex |
+| --- | --- |
 | Royal Purple | `#510A68` |
-| Deep Purple  | `#26083F` |
-| Luxury Gold  | `#D7B64B` |
-| Light Gold   | `#EBD58A` |
+| Deep Purple | `#26083F` |
+| Luxury Gold | `#D7B64B` |
+| Light Gold | `#EBD58A` |
 
-White, lavender and light surface colours complete the base design. Global Tailwind tokens and shared styles are maintained in `src/app/globals.css`.
-
-## Project structure
+## 📁 Project structure
 
 ```text
 carnival-castle-next/
-├── public/                     # Local images, videos and other static assets
+├── public/
+│   ├── animations/
+│   │   ├── occasions/          # 5 standalone scenes
+│   │   └── services/           # 6 standalone scenes
+│   └── images/
 ├── src/
-│   ├── app/                    # App Router pages, layout, metadata and styles
+│   ├── app/                    # App Router pages and metadata
 │   ├── components/
-│   │   ├── Global/             # Shared header, footer, booking and visual components
-│   │   ├── Home/               # Homepage sections
-│   │   ├── CustomerDetails/    # Customer information step
-│   │   ├── OurServices/        # Service listing, detail component and data
-│   │   └── ...                 # Page-specific components
-│   ├── context/                # Booking and festival providers
-│   ├── data/                   # Business content, packages, media and festival settings
-│   ├── hooks/                  # Shared hooks
-│   ├── lib/                    # Pricing, validation, flow, SEO and route helpers
-│   └── proxy.js                # Exact legacy-path redirects
-├── tests/                      # Automated logic and static checks
-├── next.config.mjs             # Next.js configuration and remote image patterns
+│   │   ├── Global/             # Shared UI, booking and animations
+│   │   ├── Home/
+│   │   ├── Login/
+│   │   └── Profile/
+│   ├── context/                # Booking and festival state
+│   ├── data/                   # Business and campaign configuration
+│   └── lib/                    # Pricing, validation and SEO helpers
+├── tests/
 ├── package.json
 ├── package-lock.json
-├── CLEANUP-REPORT.md           # Latest source audit
 └── README.md
 ```
 
-### Common configuration files
+Core shared components include `UnifiedBooking`, `BookingDiscounts`, `BookingVenue`, `BookingExtras`, `PackageCards`, `BookingEstimate`, `RoyalBookingProgress`, `FloatingBookingBar` and `PageEntryAnimation`.
 
-| File                                             | Responsibility                                                                             |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `src/data/site.js`                               | Website identity, contact details, locations, theatres, occasions, media and sample prices |
-| `src/data/theatreArtwork.js`                     | Theatre image and visual information                                                       |
-| `src/data/packages.js`                           | Package definitions and inclusions                                                         |
-| `src/data/homeHeroes.js`                         | Homepage hero configuration                                                                |
-| `src/components/OurServices/servicesData.js`     | Service descriptions and detail-page data                                                  |
-| `src/context/BookingContext.jsx`                 | Booking state and session persistence                                                      |
-| `src/lib/booking.js`                             | State normalization, price calculations and validation                                     |
-| `src/lib/unifiedBooking.js`                      | Nine-step flow, entry-point handling and package inclusion mapping                         |
-| `src/components/Global/UnifiedBooking.jsx`       | Shared booking interface                                                                   |
-| `src/components/Global/FloatingBookingBar.jsx`   | Floating-to-docked booking actions                                                         |
-| `src/components/Global/BookingVenue.jsx`         | Venue and theatre selection                                                                |
-| `src/components/Global/BookingExtras.jsx`        | Cake, food and extra-item selection                                                        |
-| `src/components/Global/BookingEstimate.jsx`      | Booking price summary                                                                      |
-| `src/components/Global/RoyalBookingProgress.jsx` | Booking breadcrumbs and step navigation                                                    |
-| `src/lib/routes.js`                              | Public, booking and legacy route inventories                                               |
+## 🧪 Testing & release checks
 
-## SEO and routing
+```sh
+npm test        # Node logic tests
+npm run lint    # ESLint
+npm run build   # Production compilation
+npm run start   # Serve a successful production build
+```
 
-The cleaned project contains 37 App Router page patterns, including dynamic service, occasion, theatre and blog routes and compatibility pages. The route inventory contains 22 legacy path mappings. The sitemap uses the public route inventory and the service slugs. Transactional and incomplete content pages use indexing restrictions where configured.
+The supplied booking implementation report records 15 passing logic tests and syntax/local-import checks. This README does not claim a fresh test run. Refer to the latest animation report for standalone scene checks. Full Next.js production compilation, lint and integrated browser/device verification remain necessary before deployment.
 
-- Sitemap: `/sitemap.xml`
-- Robots: `/robots.txt`
-- Canonical domain: `https://carnivalcastle.com` (configured in `src/data/site.js`).
+The source distribution excludes Git history, installed dependencies and build caches. Real authentication, availability, price enforcement, payment settlement, reward accounting and approved policies must be integrated before operating a live booking service.
 
-Review the approved content, canonical domain and indexing settings before deployment.
+---
 
-## Latest cleanup and verification
+<div align="center">
 
-The following figures come from the included `CLEANUP-REPORT.md`, not from a fresh test run for this README.
+### 💜 Carnival Castle
 
-| Check                                     | Result       |
-| ----------------------------------------- | ------------ |
-| Source modules after cleanup              | 133          |
-| Source and test modules parsed            | 144          |
-| Syntax errors detected                    | 0            |
-| Automated tests passed                    | 48 of 59     |
-| Remaining test failures                   | 11           |
-| Production build, lint and browser checks | Not verified |
+**Your Theatre. Your Celebration. Your Memories.**
 
-The cleanup removed five obsolete Checkout/Combo components, two duplicate occasion components and Git history from the distribution ZIP. Shared components and route compatibility were retained. Public media assets were preserved to avoid breaking dynamically referenced images. The remaining failures were also present in the original uploaded project; they must be investigated before release.
+Built for unforgettable celebrations in Hyderabad.
 
-The original development repository should retain its `.git` directory. It is excluded only from the distributed source archive.
-
-## Important limitations and production readiness
-
-- This repository does not include a live booking backend, admin application, customer account system or real payment gateway.
-- Prices, coupons, slots and package inclusion mappings are sample data. Confirm real prices, theatre capacities, branch assignments, availability, taxes and package entitlements with the business.
-- Customer contact information and booking selections are stored in browser `sessionStorage`. Use fictional customer information for testing. This is not a secure production customer-data store.
-- Form and payment previews do not create real reservations, send real submissions or collect money. Some legal, review and blog content requires approved business copy.
-- Some media is hosted externally; the website is not entirely offline.
-- Verify dependency installation, lint, production build, mobile/desktop rendering, accessibility, scroll behaviour, booking navigation, media loading and performance locally. In particular, visually verify the floating booking bar's docking and mobile navigation offsets.
-- Before deploying as a real booking service, integrate an authoritative backend for availability and pricing, server-side validation, secure customer-data handling, approved policies and verified payment processing. Do not treat the frontend total or payment status as authoritative.
-
-## Maintainer
-
-Carnival Castle — Hyderabad
-
-Website: [carnivalcastle.com](https://carnivalcastle.com)
+</div>

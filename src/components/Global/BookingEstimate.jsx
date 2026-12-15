@@ -23,7 +23,9 @@ export default function BookingEstimate({ state }) {
             <CalendarDays size={16} />
             <span className="cc-estimate-date">
               {state.date || "Choose a date"}
-              {state.slot && <small>{slotLabel(state.slot)}</small>}
+              {state.slot && (
+                <small>{slotLabel(state.slot, state.offerId)}</small>
+              )}
             </span>
           </span>
           <span>
@@ -43,7 +45,9 @@ export default function BookingEstimate({ state }) {
               ["Package", t.plan],
               ["Extra guests", t.guests],
               ["Extras", t.extras],
-              ["Discount", -t.discount],
+              ["Coupon", -t.couponDiscount],
+              ["Reward points", -t.rewardDiscount],
+              ["Referral", -t.referralDiscount],
             ].map(([l, v]) => (
               <div key={l}>
                 <dt>{l}</dt>
@@ -61,7 +65,7 @@ export default function BookingEstimate({ state }) {
           ))}
         </details>
         <p className="text-xs text-secondary-text">
-          Demo only. No real reservation or payment.
+          Illustrative estimate. No real reservation or payment.
         </p>
       </div>
     </aside>

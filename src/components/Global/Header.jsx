@@ -82,7 +82,6 @@ const bookingPaths = [
   "/occassions",
   "/cakescomponent",
   "/addonscomponent",
-  "/food",
   "/bookingsummary",
   "/checkout",
   "/comboform",

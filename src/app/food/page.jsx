@@ -1,11 +1,4 @@
-import Food from "@/components/Food/Food";
-import { metadataFor } from "@/lib/seo";
-export const metadata = metadataFor(
-  "Booking preview",
-  "Frontend-only Carnival Castle booking preview.",
-  "/food",
-  false,
-);
+import { redirect } from "next/navigation";
 export default function Page() {
-  return <Food />;
+  redirect("/addonscomponent");
 }

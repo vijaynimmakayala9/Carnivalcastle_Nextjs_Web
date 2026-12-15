@@ -1,9 +1,8 @@
 import { demo } from "@/data/site";
 import { money } from "@/lib/booking";
-import { Cake, Utensils, Gift, Plus, Minus, Check } from "lucide-react";
+import { Cake, Gift, Plus, Minus, Check } from "lucide-react";
 const categories = {
   cake: ["Celebration cakes", Cake],
-  food: ["Food & beverages", Utensils],
   addon: ["Celebration extras", Gift],
 };
 export default function BookingExtras({

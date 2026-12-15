@@ -11,6 +11,7 @@ export default function PaymentProcessing() {
   const router = useRouter();
   useEffect(() => {
     if (stage !== "payment-processing" || !ready) return;
+    if (state.status === "success") dispatch({ type: "settle" });
     const t = setTimeout(
       () =>
         router.replace(
@@ -23,7 +24,7 @@ export default function PaymentProcessing() {
       900,
     );
     return () => clearTimeout(t);
-  }, [stage, ready, state.status, router]);
+  }, [stage, ready, state.status, router, dispatch]);
   const valid =
     ready &&
     ((stage === "payment-success" && state.status === "success") ||

@@ -1,3 +1,4 @@
+import PageEntryAnimation from "@/components/Global/PageEntryAnimation";
 import { notFound } from "next/navigation";
 import OccasionDetail from "@/components/Occasions/OccasionDetail";
 import { occasions } from "@/data/site";
@@ -27,5 +28,10 @@ export default async function Page({ params }) {
   const { slug } = await params;
   const occasion = occasions.find((o) => o.slug === slug);
   if (!occasion) notFound();
-  return <OccasionDetail occasion={occasion} />;
+  return (
+    <>
+      <OccasionDetail occasion={occasion} />
+      <PageEntryAnimation key={slug} category="occasions" slug={slug} />
+    </>
+  );
 }

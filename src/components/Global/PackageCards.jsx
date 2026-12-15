@@ -29,7 +29,7 @@ import {
   FestivalCTAIcon,
 } from "@/components/Global/FestivalExperience";
 
-// Match the original inclusion labels without changing packages.js.
+// Match the original inclusion labels to their icons.
 // Each inclusion uses a matching Lucide icon.
 const inclusionMedia = [
   { match: /^Theatre/i, icon: Armchair },
@@ -60,6 +60,7 @@ const planStyles = {
 export default function PackageCards({
   packages = [],
   selectedPlan,
+  lockedPlan,
   onSelect,
   formatPrice,
   occasion,
@@ -237,6 +238,37 @@ export default function PackageCards({
               <FestivalStripe />
               {/* All inclusion icons and their original names */}
               <div className="flex flex-1 flex-col p-3 sm:p-4">
+                {!!p.features?.length && (
+                  <div className="mb-3 rounded-2xl border border-luxury-gold/35 bg-light-lavender/60 p-3">
+                    <h4 className="flex items-center gap-2 text-sm font-bold text-royal-purple">
+                      <Award
+                        size={17}
+                        aria-hidden="true"
+                        className="shrink-0"
+                      />{" "}
+                      Key features
+                    </h4>
+                    <ul className="mt-2 space-y-2">
+                      {p.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex min-w-0 items-start gap-2 text-xs font-semibold leading-relaxed text-primary-text sm:text-sm"
+                        >
+                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-luxury-gold/25 text-royal-purple">
+                            <Check
+                              size={13}
+                              strokeWidth={2.5}
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="min-w-0 wrap-break-word">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div className="mb-3 flex items-center gap-2 px-1">
                   <Sparkles
                     size={16}
@@ -297,6 +329,7 @@ export default function PackageCards({
                     <button
                       type="button"
                       aria-pressed={selected}
+                      disabled={!!lockedPlan && lockedPlan !== p.title}
                       onClick={() => onSelect(p.title)}
                       className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-royal-purple px-4 py-3 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-luxury-gold"
                     >
@@ -305,7 +338,7 @@ export default function PackageCards({
                     </button>
                   ) : (
                     <Link
-                      href={`/booknow?plan=${encodeURIComponent(p.title)}${occasion ? `&occasion=${encodeURIComponent(occasion)}` : ""}`}
+                      href={`/bookingsummary?plan=${encodeURIComponent(p.title)}${occasion ? `&occasion=${encodeURIComponent(occasion)}` : ""}`}
                       className={`flex min-h-12 w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple ${featured ? "bg-royal-purple text-white hover:bg-deep-purple" : "bg-luxury-gold text-deep-purple hover:bg-light-gold"}`}
                     >
                       <MagneticButton>

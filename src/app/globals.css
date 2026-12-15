@@ -1081,3 +1081,205 @@ body:has(.cc-action-fixed) a[aria-label="Contact Carnival Castle on WhatsApp"] {
     flex-shrink: 0;
   }
 }
+/* Shared quick booking, account and discount UI */
+.cc-quick-section,
+.cc-discount-box {
+  min-width: 0;
+  border: 1px solid #d7b64b66;
+  border-radius: 16px;
+  background: var(--color-brand-white, #fff);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.cc-quick-section {
+  padding: 0;
+  scroll-margin-top: 155px;
+}
+.cc-quick-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 10px;
+  padding: 14px;
+  color: #510a68;
+  min-height: 60px;
+}
+.cc-quick-toggle span {
+  min-width: 0;
+}
+.cc-quick-toggle small {
+  display: block;
+  color: #61566b;
+  font-size: 12px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.cc-quick-toggle svg {
+  flex-shrink: 0;
+}
+.cc-quick-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.cc-quick-body {
+  border-top: 1px solid #d7b64b55;
+  padding: 12px;
+  min-width: 0;
+}
+.cc-quick-body .cc-theatre-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+.cc-discount-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 64px;
+  border: 1px solid #d7b64b77;
+  border-radius: 14px;
+  padding: 12px;
+  color: #510a68;
+  background: #f9f5fb;
+  overflow-wrap: anywhere;
+}
+.cc-discount-choice svg {
+  flex-shrink: 0;
+}
+.cc-discount-choice[aria-pressed="true"] {
+  background: #510a68;
+  color: #fff;
+  border: 2px solid #d7b64b;
+}
+.cc-discount-choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cc-profile-tab {
+  border: 1px solid #510a6855;
+  color: #510a68;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.cc-coupon-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 560px);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #d7b64b;
+  border-radius: 20px;
+  background: #fff;
+  color: #26083f;
+}
+.cc-coupon-dialog::backdrop {
+  background: #26083fb8;
+}
+.cc-coupon-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #d7b64b66;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 10px;
+}
+.cc-coupon-value {
+  flex: 0 0 82px;
+  background: #510a68;
+  color: #ebd58a;
+  text-align: center;
+  padding: 14px 5px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 20px;
+}
+.cc-coupon-value small {
+  display: block;
+  font-size: 10px;
+}
+.cc-icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f4edf8;
+}
+.cc-offer-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #26083f;
+  color: #fff;
+  border: 1px solid #d7b64b;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.cc-offer-banner small {
+  color: #ebd58a;
+}
+.cc-discounts {
+  scroll-margin-top: 155px;
+}
+.cc-discounts input {
+  width: 100%;
+  min-width: 0;
+}
+.cc-quick-section button:focus-visible,
+.cc-discount-box button:focus-visible,
+.cc-discount-choice:focus-visible,
+.cc-coupon-dialog button:focus-visible {
+  outline: 2px solid #510a68;
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .cc-quick-body {
+    padding: 8px;
+  }
+  .cc-discount-choice {
+    flex-direction: column;
+    text-align: center;
+    font-size: 13px;
+  }
+  .cc-coupon-option {
+    gap: 8px;
+  }
+  .cc-coupon-value {
+    flex-basis: 64px;
+    font-size: 17px;
+  }
+  .cc-quick-section,
+  .cc-discounts {
+    scroll-margin-top: 94px;
+  }
+}
+.cc-discount-box .cc-back-button {
+  color: #510a68;
+}
+.cc-quick-body button:disabled,
+.cc-calendar input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cc-unified .cc-quick-section,
+.cc-unified .cc-discounts,
+.cc-unified [id="terms-acceptance"] {
+  scroll-margin-top: 110px;
+}
+body:has(.cc-action-fixed) a[aria-label="Call Carnival Castle"] {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .cc-unified .cc-quick-section,
+  .cc-unified .cc-discounts,
+  .cc-unified [id="terms-acceptance"] {
+    scroll-margin-top: 160px;
+  }
+}

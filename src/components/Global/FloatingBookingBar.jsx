@@ -10,6 +10,7 @@ export default function FloatingBookingBar({
   flow,
   disabled,
   onContinue,
+  backHref,
 }) {
   const [mounted, setMounted] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -77,7 +78,9 @@ export default function FloatingBookingBar({
               ["Package", total.plan],
               ["Guests", total.guests],
               ["Extras", total.extras],
-              ["Discount", -total.discount],
+              ["Coupon", -total.couponDiscount],
+              ["Reward points", -total.rewardDiscount],
+              ["Referral", -total.referralDiscount],
             ].map(([label, value]) => (
               <div key={label}>
                 {label}
@@ -102,7 +105,7 @@ export default function FloatingBookingBar({
           </button>
           <Link
             className="cc-back-button"
-            href={index ? flow[index - 1][0] : "/"}
+            href={backHref || (index ? flow[index - 1][0] : "/")}
           >
             <ArrowLeft size={16} /> Back
           </Link>
@@ -112,7 +115,7 @@ export default function FloatingBookingBar({
             disabled={disabled}
             onClick={onContinue}
           >
-            {index === 8 ? "Proceed to payment" : "Continue"}{" "}
+            {index === flow.length - 1 ? "Proceed to payment" : "Continue"}{" "}
             <ArrowRight size={16} />
           </button>
         </div>
