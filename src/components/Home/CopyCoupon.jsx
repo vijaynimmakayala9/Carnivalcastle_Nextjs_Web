@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect, useId } from "react";
-import { Copy, CheckCircle2, Sparkles } from "lucide-react";
+import { Copy, CheckCircle2 } from "lucide-react";
 export default function CopyCoupon({
   code = "DEMO300",
   color = "#510A68",
@@ -36,22 +36,8 @@ export default function CopyCoupon({
       style={{ "--copy-color": color, "--copy-accent": accent }}
       className="w-full min-w-0"
     >
-      {/* Coupon Code */}
-      <div
-        className={`
-          relative overflow-hidden
-          rounded-xl border-2 border-dashed
-          bg-white/85 px-3 py-3
-          transition-all duration-300
-          ${copied ? "border-emerald-500 bg-emerald-50" : "border-[var(--copy-color)]/30"}
-        `}
-      >
-        <label
-          htmlFor={inputId}
-          className="block text-center text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--copy-color)]"
-        >
-          Your coupon code
-        </label>
+      <div className="flex items-center gap-1 rounded-xl border border-dashed border-(--copy-color)/35 bg-white/85 p-1">
+        <label htmlFor={inputId} className="sr-only">Coupon code</label>
         <input
           id={inputId}
           ref={inputRef}
@@ -60,70 +46,22 @@ export default function CopyCoupon({
           readOnly
           spellCheck={false}
           onFocus={(event) => event.currentTarget.select()}
-          className="mt-1.5 w-full min-w-0 cursor-text rounded-md bg-transparent py-1 text-center font-mono text-[clamp(1.15rem,5vw,1.6rem)] font-extrabold tracking-[0.12em] text-[var(--copy-color)] outline-none selection:bg-[var(--copy-accent)] focus-visible:ring-2 focus-visible:ring-[var(--copy-color)]"
+          className="min-w-0 flex-1 rounded-md bg-transparent py-2 text-center font-mono text-base font-bold tracking-wide text-(--copy-color) selection:bg-(--copy-accent) focus-visible:outline-2"
         />
-        <Sparkles
-          aria-hidden="true"
-          size={13}
-          className="pointer-events-none absolute bottom-3 left-2 text-[var(--copy-color)]/25"
-        />
-        <Sparkles
-          aria-hidden="true"
-          size={13}
-          className="pointer-events-none absolute bottom-3 right-2 text-[var(--copy-color)]/25"
-        />
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={copied ? `Copied ${code}` : `Copy ${code}`}
+          className={`flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--copy-color) ${
+            copied ? "bg-emerald-700" : "bg-(--copy-color) hover:brightness-125"
+          }`}
+        >
+          {copied ? <CheckCircle2 size={16} /> : <Copy size={16} />}
+          {copied ? "Copied" : "Copy"}
+        </button>
       </div>
-      {/* Copy Button */}
-      <button
-        type="button"
-        onClick={handleCopy}
-        className={`
-          group/copy relative isolate
-          mt-3 flex min-h-12 w-full
-          cursor-pointer items-center
-          justify-center gap-2
-          overflow-hidden rounded-xl
-          px-3 py-3 text-sm
-          font-bold text-white shadow-md
-          transition-colors duration-300
-          motion-safe:active:scale-[0.98]
-          focus-visible:outline-2
-          focus-visible:outline-offset-4
-          focus-visible:outline-[var(--copy-color)]
-          ${copied ? "bg-emerald-600 hover:bg-emerald-700" : "bg-[var(--copy-color)] hover:brightness-110"}
-        `}
-      >
-        {/* Animated Button Shine */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-full top-0 -z-10 h-full w-1/2 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/20 to-transparent transition-[left] duration-700 group-hover/copy:left-[150%] motion-reduce:hidden"
-        />
-        {copied ? (
-          <CheckCircle2 size={19} className="shrink-0" />
-        ) : (
-          <Copy size={17} className="shrink-0" />
-        )}
-        <span>{copied ? "Coupon copied!" : "Copy coupon code"}</span>
-      </button>
-      {/* Copy Feedback */}
-      <div
-        role="status"
-        aria-live="polite"
-        className="mt-2 flex min-h-5 items-center justify-center"
-      >
-        {copied ? (
-          <p className="text-[11px] font-semibold text-emerald-700">
-            Successfully copied!
-          </p>
-        ) : failed ? (
-          <p className="text-[11px] font-medium text-rose-700">
-            Code selected. Copy it manually.
-          </p>
-        ) : (
-          <p className="text-[10px] text-[var(--copy-color)]/75">
-            Tap to copy your voucher
-          </p>
-        )}
+      <div role="status" className={failed ? "mt-2 text-center text-xs text-rose-800" : "sr-only"}>
+        {failed ? "Code selected. Copy it manually." : copied ? "Coupon copied!" : ""}
       </div>
     </div>
   );

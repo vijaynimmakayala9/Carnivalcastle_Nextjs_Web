@@ -6,26 +6,19 @@ import {
   Cake,
   Heart,
   Sparkles,
-  Ticket,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Info,
 } from "lucide-react";
 import Link from "next/link";
 import { coupons as couponRules } from "@/data/coupons";
 import CopyCoupon from "./CopyCoupon";
-import {
-  FestivalSection,
-  FestivalAccent,
-} from "@/components/Global/FestivalExperience";
+import { FestivalSection } from "@/components/Global/FestivalExperience";
 const couponArtwork = [
   {
     id: 1,
-    title: "Celebration Gift",
-    amount: "₹300",
     code: "DEMO300",
     description: "A little extra magic for your celebration.",
-    category: "Celebration offer",
     icon: Gift,
     colors: {
       primary: "#712487",
@@ -36,11 +29,8 @@ const couponArtwork = [
   },
   {
     id: 2,
-    title: "Birthday Special",
-    amount: "₹500",
     code: "BDAY500",
-    description: "Make your birthday even more memorable.",
-    category: "Birthday offer",
+    description: "For birthday celebrations.",
     icon: Cake,
     colors: {
       primary: "#AD426F",
@@ -51,11 +41,8 @@ const couponArtwork = [
   },
   {
     id: 3,
-    title: "Couple Special",
-    amount: "10%",
     code: "LOVE10",
-    description: "Celebrate beautiful moments together.",
-    category: "Couple offer",
+    description: "For anniversaries and proposals.",
     icon: Heart,
     colors: {
       primary: "#36766D",
@@ -66,11 +53,8 @@ const couponArtwork = [
   },
   {
     id: 4,
-    title: "Royal Celebration",
-    amount: "₹700",
     code: "ROYAL700",
-    description: "Give your special day a royal touch.",
-    category: "Premium offer",
+    description: "For Premium plan bookings.",
     icon: Crown,
     colors: {
       primary: "#997036",
@@ -81,11 +65,8 @@ const couponArtwork = [
   },
   {
     id: 5,
-    title: "Festival Surprise",
-    amount: "15%",
     code: "FEST15",
     description: "Add more sparkle to festive celebrations.",
-    category: "Festival offer",
     icon: Sparkles,
     colors: {
       primary: "#435EA6",
@@ -101,9 +82,7 @@ const coupons = [
     ...couponArtwork[0],
     id: 6,
     code: "IRIS100",
-    title: "Iris Theatre Exclusive",
     description: "Save on your Iris Theatre celebration.",
-    category: "Theatre offer",
   },
 ]
   .filter((c) =>
@@ -121,6 +100,7 @@ export default function HomeCoupon() {
   const carouselRef = useRef(null);
   const cardRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pageCount, setPageCount] = useState(coupons.length);
   const [canPrevious, setCanPrevious] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
@@ -131,23 +111,12 @@ export default function HomeCoupon() {
     if (!carousel) return;
     function updateCarousel() {
       const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+      const gap = parseFloat(getComputedStyle(carousel).columnGap) || 0;
+      const stride = (cardRefs.current[0]?.offsetWidth || 1) + gap;
+      setPageCount(Math.round(maxScroll / stride) + 1);
       setCanPrevious(carousel.scrollLeft > 2);
       setCanNext(carousel.scrollLeft < maxScroll - 2);
-      const carouselRect = carousel.getBoundingClientRect();
-      const padding =
-        parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
-      const start = carouselRect.left + padding;
-      let nearestIndex = 0;
-      let nearestDistance = Infinity;
-      cardRefs.current.forEach((card, index) => {
-        if (!card) return;
-        const distance = Math.abs(card.getBoundingClientRect().left - start);
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearestIndex = index;
-        }
-      });
-      setActiveIndex(nearestIndex);
+      setActiveIndex(Math.round(carousel.scrollLeft / stride));
     }
     updateCarousel();
     carousel.addEventListener("scroll", updateCarousel, { passive: true });
@@ -167,13 +136,8 @@ export default function HomeCoupon() {
     const carousel = carouselRef.current;
     const card = cardRefs.current[index];
     if (!carousel || !card) return;
-    const padding =
-      parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
-    const offset =
-      card.getBoundingClientRect().left -
-      carousel.getBoundingClientRect().left +
-      carousel.scrollLeft -
-      padding;
+    const firstCard = cardRefs.current[0];
+    const offset = card.offsetLeft - firstCard.offsetLeft;
     carousel.scrollTo({ left: offset, behavior: getScrollBehavior() });
   }
   function moveCarousel(direction) {
@@ -192,41 +156,14 @@ export default function HomeCoupon() {
         aria-labelledby="coupon-heading"
         className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        {/* ==============================
-            SECTION HEADER
-        ============================== */}
-        <div data-scroll-reveal="up" className="mb-4 text-center sm:mb-5">
-          <div className="mb-3 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-luxury-gold" />
-            <Gift size={18} className="text-luxury-gold" />
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-royal-purple sm:text-xs">
-              A little gift from us
-            </p>
-            <span className="h-px w-8 bg-luxury-gold" />
-          </div>
-          <h2
-            id="coupon-heading"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-serif text-3xl font-bold leading-tight text-primary-text sm:text-4xl lg:text-5xl"
-          >
-            <FestivalAccent />
-            Unlock
-            <span className="italic text-royal-purple">exclusive offers</span>
-            <FestivalAccent />
+        <header className="mb-3 text-center sm:mb-5">
+          <h2 id="coupon-heading" className="font-serif text-3xl font-bold leading-tight text-primary-text sm:text-4xl lg:text-5xl">
+            Unlock <em className="text-royal-purple">exclusive offers</em>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-secondary-text sm:text-base">
-            More celebrations. More savings. More memories. Explore our
-            collection of sample celebration vouchers.
+          <p className="mt-2 text-sm text-secondary-text">
+            These sample vouchers are for demo bookings only and cannot be redeemed.
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-luxury-gold/40 bg-brand-white px-4 py-2">
-            <Ticket size={16} className="text-royal-purple" />
-            <span className="text-xs font-bold text-royal-purple">
-              {coupons.length} sample vouchers to explore
-            </span>
-          </div>
-        </div>
-        {/* ==============================
-            COUPON CAROUSEL
-        ============================== */}
+        </header>
         <div
           role="region"
           aria-roledescription="carousel"
@@ -238,7 +175,7 @@ export default function HomeCoupon() {
               Desktop: 3 coupons */}
           <div
             ref={carouselRef}
-            className="-mx-4 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain px-[10%] py-3 scroll-px-[10%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:gap-3 sm:px-0 sm:scroll-px-0 lg:gap-4"
+            className="relative -mx-4 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain px-[10%] py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:gap-4 sm:px-0"
           >
             {coupons.map((coupon, index) => {
               const Icon = coupon.icon;
@@ -257,122 +194,41 @@ export default function HomeCoupon() {
                     "--coupon-accent": coupon.colors.accent,
                     "--coupon-paper": coupon.colors.paper,
                   }}
-                  className="group relative isolate flex min-w-0 shrink-0 snap-start basis-full flex-col overflow-hidden rounded-2xl shadow-[0_8px_25px_rgba(38,8,63,0.12)] transition-shadow duration-500 hover:shadow-[0_15px_35px_rgba(38,8,63,0.23)] sm:basis-[calc((100%_-_20px)/2)] sm:rounded-3xl lg:basis-[calc((100%_-_48px)/3)]"
+                  className="flex min-w-0 shrink-0 basis-full snap-center flex-col overflow-hidden rounded-2xl bg-(--coupon-paper) shadow-md transition-shadow hover:shadow-lg sm:basis-[calc((100%_-_1rem)/2)] sm:snap-start lg:basis-[calc((100%_-_2rem)/3)]"
                 >
-                  {/* ==============================
-                      COUPON TOP — PREMIUM VOUCHER
-                  ============================== */}
-                  <div className="relative isolate flex min-h-[290px] flex-col items-center justify-center overflow-hidden bg-linear-to-br from-[var(--coupon-primary)] to-[var(--coupon-secondary)] px-5 py-4 text-center sm:min-h-[320px]">
-                    {/* Decorative Pattern */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -z-10 opacity-10"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(var(--coupon-accent) 1px, transparent 1px)",
-                        backgroundSize: "18px 18px",
-                      }}
-                    />
-                    {/* Ambient Glow */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-16 -top-16 -z-10 size-52 rounded-full bg-[var(--coupon-accent)] opacity-15 blur-[65px]"
-                    />
-                    {/* Double Decorative Frame */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 rounded-2xl border border-[var(--coupon-accent)]/60"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-[17px] rounded-xl border border-[var(--coupon-accent)]/20"
-                    />
-                    {/* Corner Ornaments */}
-                    <span className="absolute left-5 top-5 size-5 rounded-tl-md border-l-2 border-t-2 border-[var(--coupon-accent)]" />
-                    <span className="absolute right-5 top-5 size-5 rounded-tr-md border-r-2 border-t-2 border-[var(--coupon-accent)]" />
-                    <span className="absolute bottom-5 left-5 size-5 rounded-bl-md border-b-2 border-l-2 border-[var(--coupon-accent)]" />
-                    <span className="absolute bottom-5 right-5 size-5 rounded-br-md border-b-2 border-r-2 border-[var(--coupon-accent)]" />
-                    {/* Large Background Icon */}
-                    <Icon
-                      aria-hidden="true"
-                      strokeWidth={0.6}
-                      className="pointer-events-none absolute -bottom-14 -right-12 -z-10 size-60 rotate-[-20deg] text-[var(--coupon-accent)] opacity-[0.07]"
-                    />
-                    {/* Main Coupon Icon */}
-                    <div className="mb-4 grid size-14 place-items-center rounded-full border border-[var(--coupon-accent)]/50 bg-white/10 text-[var(--coupon-accent)] shadow-lg backdrop-blur-md transition-transform duration-500 motion-safe:group-hover:scale-110">
-                      <Icon size={27} strokeWidth={1.6} />
+                  <div className="relative flex-1 bg-linear-to-br from-(--coupon-primary) to-(--coupon-secondary) p-5 text-white sm:p-6">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15 text-(--coupon-accent)">
+                        <Icon size={19} aria-hidden="true" />
+                      </span>
+                      <h3 className="font-serif text-lg font-bold leading-tight sm:text-xl">
+                        {coupon.title}
+                      </h3>
                     </div>
-                    {/* Brand */}
-                    <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[var(--coupon-accent)]">
-                      Carnival Castle
+                    <p className="mt-3 flex items-baseline gap-2 text-(--coupon-accent)">
+                      <span className="font-serif text-4xl font-bold sm:text-5xl">{coupon.amount}</span>
+                      <span className="text-sm font-bold tracking-widest">OFF</span>
                     </p>
-                    {/* Coupon Name */}
-                    <h3 className="mt-3 font-serif text-xl font-bold text-white sm:text-2xl">
-                      {coupon.title}
-                    </h3>
-                    {/* Discount Amount */}
-                    <div className="my-3 bg-linear-to-br from-white via-[var(--coupon-accent)] to-[var(--coupon-accent)] bg-clip-text font-serif text-[clamp(3.5rem,9vw,5rem)] font-bold leading-none text-transparent">
-                      {coupon.amount}
+                    <p className="mt-1 text-sm leading-5 text-white/95">{coupon.description}</p>
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex translate-y-1/2 items-center gap-1">
+                      <span className="-ml-2 size-4 rounded-full bg-(--coupon-paper)" />
+                      <span className="flex-1 border-t border-dashed border-(--coupon-secondary)/35" />
+                      <span className="-mr-2 size-4 rounded-full bg-(--coupon-paper)" />
                     </div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--coupon-accent)]">
-                      Illustrative discount
-                    </p>
-                    {/* Decorative Divider */}
-                    <div className="my-4 flex items-center gap-3">
-                      <span className="h-px w-10 bg-[var(--coupon-accent)]/40" />
-                      <Sparkles
-                        size={14}
-                        className="text-[var(--coupon-accent)]"
-                      />
-                      <span className="h-px w-10 bg-[var(--coupon-accent)]/40" />
-                    </div>
-                    <p className="max-w-[220px] text-xs leading-relaxed text-white/90 sm:text-sm">
-                      {coupon.description}
-                    </p>
-                    {/* Hover Shine Effect */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -left-full top-0 h-full w-1/2 skew-x-[-25deg] bg-linear-to-r from-transparent via-white/15 to-transparent transition-[left] duration-1000 group-hover:left-[160%] motion-reduce:hidden"
-                    />
                   </div>
-                  {/* ==============================
-                      PERFORATED TICKET SEPARATOR
-                  ============================== */}
-                  <div
-                    aria-hidden="true"
-                    className="relative h-5 shrink-0 bg-[var(--coupon-accent)] [mask-image:radial-gradient(circle_at_0%_50%,transparent_9px,#000_10px),radial-gradient(circle_at_100%_50%,transparent_9px,#000_10px)] [mask-composite:intersect]"
-                  >
-                    <div className="absolute inset-x-4 top-1/2 border-t border-dashed border-[var(--coupon-secondary)]/50" />
-                  </div>
-                  {/* ==============================
-                      COUPON BOTTOM — COPY CODE
-                  ============================== */}
-                  <div className="relative flex flex-1 flex-col bg-[var(--coupon-paper)] px-4 pb-3 pt-4 text-center sm:px-5">
-                    <div className="mb-4 flex items-center justify-center gap-2">
-                      <Gift
-                        size={14}
-                        className="text-[var(--coupon-secondary)]"
-                      />
-                      <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--coupon-secondary)]">
-                        {coupon.category}
-                      </p>
-                    </div>
-                    <div className="mt-auto">
-                      <CopyCoupon
-                        code={coupon.code}
-                        color={coupon.colors.secondary}
-                        accent={coupon.colors.accent}
-                      />
-                    </div>
+                  <div className="px-4 pt-4 pb-2 sm:px-5">
+                    <CopyCoupon
+                      code={coupon.code}
+                      color={coupon.colors.secondary}
+                      accent={coupon.colors.accent}
+                    />
                     <Link
                       href={`/bookingsummary?source=coupon&coupon=${encodeURIComponent(coupon.code)}`}
-                      className="cc-gold-button mt-2 w-full"
+                      className="mt-3 mb-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-royal-purple to-deep-purple px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
                     >
                       Book with this coupon
+                      <ArrowUpRight size={17} aria-hidden="true" className="shrink-0 text-light-gold" />
                     </Link>
-                    <p className="mt-3 text-[10px] text-[var(--coupon-secondary)]/80">
-                      Illustrative offer · No real redemption
-                    </p>
                   </div>
                 </article>
               );
@@ -381,7 +237,7 @@ export default function HomeCoupon() {
           {/* ==============================
               CAROUSEL NAVIGATION
           ============================== */}
-          <div className="mt-3 flex items-center justify-center gap-4 sm:mt-3">
+          <div className="mt-2 flex items-center justify-center gap-2 sm:gap-4">
             {/* Previous Button */}
             <button
               type="button"
@@ -394,7 +250,7 @@ export default function HomeCoupon() {
             </button>
             {/* Coupon Progress */}
             <div className="flex flex-wrap items-center justify-center gap-1">
-              {coupons.map((coupon, index) => (
+              {coupons.slice(0, pageCount).map((coupon, index) => (
                 <button
                   key={coupon.id}
                   type="button"
@@ -425,22 +281,6 @@ export default function HomeCoupon() {
               <ChevronRight size={22} />
             </button>
           </div>
-          <p className="mt-2 text-center text-xs text-secondary-text">
-            Swipe or use the arrows to explore offers
-          </p>
-        </div>
-        {/* ==============================
-            VOUCHER INFORMATION
-        ============================== */}
-        <div
-          data-scroll-reveal="fade"
-          className="mx-auto mt-4 flex max-w-xl items-start justify-center gap-2 rounded-xl border border-luxury-gold/20 bg-brand-white/60 px-4 py-3"
-        >
-          <Info size={16} className="mt-0.5 shrink-0 text-royal-purple" />
-          <p className="text-xs leading-relaxed text-secondary-text">
-            These vouchers are example discounts for the offline booking
-            illustrative only. They are not real promotions.
-          </p>
         </div>
       </section>
     </FestivalSection>

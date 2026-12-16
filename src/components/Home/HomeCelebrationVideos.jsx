@@ -8,15 +8,12 @@ import {
   Pause,
   Instagram,
   ArrowUpRight,
-  Crown,
   Sparkles,
   Clapperboard,
-  Film,
 } from "lucide-react";
 import {
   FestivalSection,
   FestivalAccent,
-  FestivalStripe,
 } from "@/components/Global/FestivalExperience";
 import { videos, site } from "@/data/site";
 
@@ -44,25 +41,41 @@ const navigationClass = `
   disabled:cursor-not-allowed
   disabled:opacity-40
 `;
-const formatNumber = (number) => String(number).padStart(2, "0");
+
 
 /* =========================================
    ROYAL CINEMA SHOWCASE
 ========================================= */
 
 export default function HomeCelebrationVideos() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [position, setPosition] = useState(0);
+  const [wide, setWide] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof window !== "undefined" && !("IntersectionObserver" in window),
+  );
   const [pageVisible, setPageVisible] = useState(true);
   const carouselRef = useRef(null);
-  const videoRefs = useRef([]);
   const nearViewport = useNearViewport(carouselRef);
   const touchStart = useRef(null);
   const total = videos.length;
+  const activeIndex = wrap(position);
+  const offsets = wide ? [-2, -1, 0, 1, 2] : [-1, 0, 1];
+
+  function wrap(value) {
+    return ((value % total) + total) % total;
+  }
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const update = () => setWide(desktop.matches);
+    update();
+    desktop.addEventListener("change", update);
+    return () => desktop.removeEventListener("change", update);
+  }, []);
 
   /* =====================================
      REDUCED MOTION PREFERENCES
@@ -84,11 +97,7 @@ export default function HomeCelebrationVideos() {
 
   useEffect(() => {
     const element = carouselRef.current;
-    if (!element) return;
-    if (!("IntersectionObserver" in window)) {
-      setIsVisible(true);
-      return;
-    }
+    if (!element || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.intersectionRatio >= 0.25);
@@ -120,11 +129,11 @@ export default function HomeCelebrationVideos() {
 
   function previousSlide() {
     if (total < 2) return;
-    setActiveIndex((current) => (current - 1 + total) % total);
+    setPosition((current) => current - 1);
   }
   function nextSlide() {
     if (total < 2) return;
-    setActiveIndex((current) => (current + 1) % total);
+    setPosition((current) => current + 1);
   }
 
   /* =====================================
@@ -144,7 +153,7 @@ export default function HomeCelebrationVideos() {
       return;
     }
     const timer = window.setTimeout(() => {
-      setActiveIndex((current) => (current + 1) % total);
+      setPosition((current) => current + 1);
     }, AUTO_ROTATE_INTERVAL);
     return () => window.clearTimeout(timer);
   }, [
@@ -163,9 +172,8 @@ export default function HomeCelebrationVideos() {
   ===================================== */
 
   useEffect(() => {
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-      if (index === activeIndex && isVisible && pageVisible && !reducedMotion) {
+    carouselRef.current?.querySelectorAll("video").forEach((video) => {
+      if (video.hasAttribute("data-active") && isVisible && pageVisible && !reducedMotion) {
         video.muted = true;
         video.play().catch(() => {
           // Native video controls remain available
@@ -178,10 +186,10 @@ export default function HomeCelebrationVideos() {
   }, [activeIndex, isVisible, pageVisible, reducedMotion, nearViewport]);
 
   /* =====================================
-     CIRCULAR 3D SLIDE POSITION
+     CIRCULAR SLIDE POSITION
   ===================================== */
 
-  function getOffset(index) {
+  function selectSlide(index) {
     let offset = index - activeIndex;
     if (offset > total / 2) {
       offset -= total;
@@ -189,7 +197,7 @@ export default function HomeCelebrationVideos() {
     if (offset < -total / 2) {
       offset += total;
     }
-    return offset;
+    setPosition(position + offset);
   }
 
   /* =====================================
@@ -199,9 +207,9 @@ export default function HomeCelebrationVideos() {
   function handleTouchStart(event) {
     touchStart.current = null;
 
-    // Do not interfere with native video controls.
-
-    if (event.target.closest?.("video")) {
+    // Leave the native playback controls available for seeking.
+    const player = event.target.closest("video");
+    if (player && event.touches[0].clientY > player.getBoundingClientRect().bottom - 60) {
       return;
     }
     const touch = event.touches[0];
@@ -240,11 +248,11 @@ export default function HomeCelebrationVideos() {
     }
     if (event.key === "Home") {
       event.preventDefault();
-      setActiveIndex(0);
+      selectSlide(0);
     }
     if (event.key === "End") {
       event.preventDefault();
-      setActiveIndex(total - 1);
+      selectSlide(total - 1);
     }
   }
   if (!total) return null;
@@ -304,7 +312,7 @@ export default function HomeCelebrationVideos() {
           </div>
         </div>
         {/* =====================================
-            02. ROYAL 3D CINEMA CAROUSEL
+            02. PORTRAIT VIDEO CAROUSEL
         ===================================== */}
         <div
           role="region"
@@ -325,28 +333,6 @@ export default function HomeCelebrationVideos() {
           onKeyDown={handleKeyDown}
           className="relative isolate"
         >
-          {/* =================================
-              CINEMATIC BACKGROUND
-          ================================= */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-          >
-            {/* Golden ambient glow */}
-            <div className="absolute left-1/2 top-1/2 h-[65%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-luxury-gold/10 blur-[80px]" />
-            {/* Purple ambient glow */}
-            <div className="absolute left-1/2 top-1/2 h-[50%] w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-royal-purple/5 blur-[80px]" />
-            {/* Architectural background arches */}
-            <div className="absolute left-1/2 top-2 h-[90%] w-[80%] -translate-x-1/2 rounded-t-full border border-luxury-gold/10" />
-            <div className="absolute left-1/2 top-6 h-[85%] w-[72%] -translate-x-1/2 rounded-t-full border border-luxury-gold/10" />
-          </div>
-          {/* =================================
-              CAROUSEL STAGE
-
-              Grid-based overlapping cards.
-              Height automatically follows
-              the video and information card.
-          ================================= */}
           <div
             ref={carouselRef}
             onTouchStart={handleTouchStart}
@@ -354,356 +340,96 @@ export default function HomeCelebrationVideos() {
             onTouchCancel={() => {
               touchStart.current = null;
             }}
-            className="relative grid grid-cols-1 place-items-center overflow-hidden py-4 sm:py-4 [perspective:1400px] [touch-action:pan-y] [--slide-gap:68%] sm:[--slide-gap:76%] lg:[--slide-gap:84%]"
+            className="relative -mx-3 grid touch-pan-y touch-pinch-zoom grid-cols-1 place-items-center overflow-clip py-5 sm:-mx-5 md:mx-0"
           >
-            {videos.map((video, index) => {
-              const offset = getOffset(index);
-              const distance = Math.abs(offset);
+            {offsets.map((offset) => {
+              // Key by position so repeated clips have independent players.
+              const slot = position + offset;
+              const index = wrap(slot);
+              const video = videos[index];
               const isActive = offset === 0;
-              const isSlideVisible = distance <= 2;
-              const scale = isActive ? 1 : distance === 1 ? 0.85 : 0.68;
-              const rotation = offset * -28;
-              const depth = distance * -100;
+              const outer = Math.abs(offset) === 2;
               return (
                 <article
-                  key={`${video.src}-${index}`}
+                  key={slot}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${total}: ${video.title}`}
-                  aria-hidden={!isSlideVisible}
-                  inert={!isSlideVisible}
-                  style={{
-                    transform: `
-                      translateX(
-                        calc(${offset} * var(--slide-gap))
-                      )
-                      translateZ(${depth}px)
-                      rotateY(${rotation}deg)
-                      scale(${scale})
-                    `,
-                    zIndex: 20 - distance,
-                    opacity: isSlideVisible
-                      ? isActive
-                        ? 1
-                        : distance === 1
-                          ? 0.85
-                          : 0.4
-                      : 0,
-                    visibility: isSlideVisible ? "visible" : "hidden",
-                    pointerEvents: isSlideVisible ? "auto" : "none",
-                  }}
-                  className="relative col-start-1 row-start-1 min-w-0 w-[80%] sm:w-[68%] md:w-[58%] lg:w-[48%] max-w-[660px] [backface-visibility:hidden] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  style={{ translate: `${offset * (outer ? 95 : 101)}% 0` }}
+                  className={`relative col-start-1 row-start-1 aspect-[9/16] w-[68%] max-w-[min(21rem,39svh)] overflow-hidden rounded-2xl bg-deep-purple sm:rounded-3xl md:w-[32%] xl:w-[21.5%]
+                    motion-safe:transition-[translate,scale,opacity] motion-safe:duration-500 motion-safe:ease-out
+                    ${isActive
+                      ? "z-10 shadow-xl ring-2 ring-luxury-gold/70"
+                      : outer
+                        ? "scale-[0.76] opacity-70 shadow-sm"
+                        : "scale-[0.88] opacity-85 shadow-md"
+                    }`}
                 >
-                  {/* =================================
-                      TOP GOLDEN CINEMA ORNAMENT
-                  ================================= */}
-                  <div
-                    aria-hidden="true"
-                    className={`
-                      mb-2 flex items-center
-                      justify-center gap-2
-
-                      transition-opacity duration-500
-
-                      ${isActive ? "opacity-100" : "opacity-30"}
-                    `}
-                  >
-                    <span className="h-px flex-1 bg-linear-to-r from-transparent to-luxury-gold/60" />
-                    <span className="size-1 rotate-45 border border-luxury-gold" />
-                    <Crown
-                      size={21}
-                      strokeWidth={1.5}
-                      className="text-[#B58B32]"
+                  {nearViewport ? (
+                    <video
+                      src={video.src}
+                      poster={video.poster}
+                      muted
+                      loop
+                      playsInline
+                      data-active={isActive || undefined}
+                      preload={isVisible ? "auto" : "metadata"}
+                      tabIndex={isActive ? 0 : -1}
+                      aria-label={video.title}
+                      className="absolute inset-0 size-full object-contain"
                     />
-                    <span className="size-1 rotate-45 border border-luxury-gold" />
-                    <span className="h-px flex-1 bg-linear-to-l from-transparent to-luxury-gold/60" />
-                  </div>
-                  {/* =================================
-                      MAIN VIDEO CARD
-
-                      Double metallic gold frame
-                      with full 16:9 video.
-                  ================================= */}
-                  <div className="relative">
-                    {/* Outer active frame */}
-                    <div
-                      aria-hidden="true"
-                      className={`
-                        pointer-events-none absolute
-                        -inset-1 rounded-[20px]
-
-                        border border-luxury-gold/50
-
-                        transition-opacity duration-500
-
-                        sm:-inset-1.5
-                        sm:rounded-[28px]
-
-                        ${isActive ? "opacity-100" : "opacity-0"}
-                      `}
-                    />
-                    {/* Metallic golden frame */}
-                    <div
-                      className={`
-                        relative isolate
-                        overflow-hidden rounded-2xl
-
-                        bg-linear-to-br
-                        from-[#997036]
-                        via-[#FFF0BC]
-                        to-[#D7B64B]
-
-                        p-[3px]
-
-                        transition-shadow duration-500
-
-                        sm:rounded-3xl sm:p-[4px]
-
-                        ${isActive ? "shadow-[0_12px_40px_rgba(81,10,104,0.25)]" : "shadow-md"}
-                      `}
+                  ) : (
+                    <Clapperboard aria-hidden="true" className="absolute inset-0 m-auto size-9 text-light-gold" />
+                  )}
+                  {!isActive && (
+                    <button
+                      type="button"
+                      onClick={() => setPosition(slot)}
+                      aria-label={`Select ${video.title}`}
+                      className="absolute inset-0 grid place-items-center bg-deep-purple/15 hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-light-gold"
                     >
-                      {/* Dark inner cinema frame */}
-                      <div className="overflow-hidden rounded-[13px] bg-[#190529] p-[3px] sm:rounded-[20px] sm:p-[4px]">
-                        {/* FULL 16:9 VIDEO */}
-                        <div className="relative isolate aspect-video w-full overflow-hidden rounded-[10px] bg-black sm:rounded-2xl">
-                          {nearViewport && distance <= 1 ? (
-                            <video
-                              ref={(element) => {
-                                videoRefs.current[index] = element;
-                              }}
-                              src={video.src}
-                              poster={video.poster}
-                              muted
-                              loop
-                              playsInline
-                              // controls={isActive}
-                              preload={
-                                isActive && isVisible
-                                  ? "auto"
-                                  : distance === 1 && isVisible
-                                    ? "metadata"
-                                    : "none"
-                              }
-                              tabIndex={isActive ? 0 : -1}
-                              aria-label={video.title}
-                              className="absolute inset-0 h-full w-full rounded-[inherit] object-cover object-center"
-                            />
-                          ) : (
-                            <div
-                              aria-hidden="true"
-                              className="absolute inset-0 grid place-items-center bg-linear-to-br from-royal-purple to-deep-purple text-light-gold"
-                            >
-                              <Clapperboard size={36} strokeWidth={1.4} />
-                            </div>
-                          )}
-                          {/* =================================
-                              INACTIVE VIDEO OVERLAY
-                          ================================= */}
-                          {!isActive && (
-                            <button
-                              type="button"
-                              onClick={() => setActiveIndex(index)}
-                              tabIndex={distance === 1 ? 0 : -1}
-                              aria-label={`Select ${video.title}`}
-                              className="group absolute inset-0 z-20 flex items-center justify-center bg-deep-purple/30 transition-colors duration-300 hover:bg-deep-purple/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-gold"
-                            >
-                              {/* Premium play medallion */}
-                              <span className="relative">
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute -inset-1.5 rounded-full border border-dashed border-light-gold/50"
-                                />
-                                <span className="grid size-12 place-items-center rounded-full border-2 border-light-gold/80 bg-deep-purple/75 text-light-gold shadow-lg backdrop-blur-md transition-transform duration-300 motion-safe:group-hover:scale-110 sm:size-16">
-                                  <Play
-                                    size={24}
-                                    fill="currentColor"
-                                    className="ml-1"
-                                    aria-hidden="true"
-                                  />
-                                </span>
-                              </span>
-                            </button>
-                          )}
-                          {/* Video number */}
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute right-2 top-2 z-30 rounded-full border border-white/25 bg-black/50 px-2 py-1 text-[9px] font-bold tracking-wider text-light-gold backdrop-blur-md sm:right-3 sm:top-3 sm:text-[10px]"
-                          >
-                            {formatNumber(index + 1)}
-                          </span>
-                          {/* Active cinema badge */}
-                          {isActive && (
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute left-2 top-2 z-30 inline-flex items-center gap-1.5 rounded-full border border-light-gold/30 bg-deep-purple/70 px-2 py-1 text-light-gold backdrop-blur-md sm:left-3 sm:top-3"
-                            >
-                              <Film size={12} />
-                              <span className="text-[8px] font-bold uppercase tracking-wider sm:text-[10px]">
-                                Celebration film
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  {/* =================================
-                      SEPARATE PREMIUM INFORMATION CARD
-                  ================================= */}
-                  <div
-                    className={`
-                      relative mx-auto mt-2.5
-                      w-[94%] overflow-hidden
-
-                      rounded-xl border
-                      bg-brand-white
-
-                      transition-[box-shadow,border-color]
-                      duration-500
-
-                      sm:mt-3 sm:rounded-2xl
-
-                      ${isActive ? "border-luxury-gold/80 shadow-[0_5px_20px_rgba(81,10,104,0.12)]" : "border-luxury-gold/30 shadow-sm"}
-                    `}
-                  >
-                    {/* Festival colour accent */}
-                    <FestivalStripe />
-                    <div className="flex h-20 min-w-0 items-center gap-2.5 px-3 sm:h-22 sm:gap-3 sm:px-4">
-                      {/* Golden crown medallion */}
-                      <div className="shrink-0 rounded-full bg-linear-to-br from-[#FFF4C4] via-[#D7B64B] to-[#98702D] p-[2px]">
-                        <div className="relative grid size-10 place-items-center rounded-full border-2 border-deep-purple bg-linear-to-br from-royal-purple to-deep-purple text-light-gold sm:size-12">
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-1 rounded-full border border-light-gold/30"
-                          />
-                          <Crown
-                            size={21}
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </div>
-                      {/* Video information */}
-                      <div className="min-w-0 flex-1">
-                        <p className="mb-1 text-[8px] font-bold uppercase tracking-[0.13em] text-[#A37C36] sm:text-[10px]">
-                          Celebration stories
-                        </p>
-                        <h3
-                          title={video.title}
-                          className="truncate font-serif text-sm font-bold leading-tight text-primary-text sm:text-lg lg:text-xl"
-                        >
-                          {video.title}
-                        </h3>
-                        {video.description && (
-                          <p className="mt-1 truncate text-[10px] text-secondary-text sm:text-xs">
-                            {video.description}
-                          </p>
-                        )}
-                      </div>
-                      {/* Festival accent medallion */}
-                      <div className="hidden size-9 shrink-0 place-items-center rounded-lg border border-luxury-gold/30 bg-light-lavender sm:grid lg:size-11">
-                        <FestivalAccent />
-                      </div>
-                    </div>
-                    {/* Bottom metallic detail */}
-                    <div
-                      aria-hidden="true"
-                      className={`
-                        h-[2px]
-
-                        bg-linear-to-r
-                        from-transparent
-                        via-luxury-gold
-                        to-transparent
-
-                        ${isActive ? "opacity-100" : "opacity-30"}
-                      `}
-                    />
-                  </div>
+                      <span className="grid size-12 place-items-center rounded-full bg-black/45 text-white">
+                        <Play size={20} fill="currentColor" aria-hidden="true" />
+                      </span>
+                    </button>
+                  )}
                 </article>
               );
             })}
-            {/* =================================
-                DESKTOP PREVIOUS ARROW
-            ================================= */}
-            {total > 1 && (
-              <button
-                type="button"
-                onClick={previousSlide}
-                aria-label="Previous celebration video"
-                className={`
-                  ${navigationClass}
-
-                  absolute left-1 top-1/2 z-40
-                  hidden -translate-y-1/2
-
-                  md:grid lg:left-2 lg:size-13
-                `}
-              >
-                <ChevronLeft size={25} strokeWidth={1.8} />
-              </button>
-            )}
-            {/* =================================
-                DESKTOP NEXT ARROW
-            ================================= */}
-            {total > 1 && (
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next celebration video"
-                className={`
-                  ${navigationClass}
-
-                  absolute right-1 top-1/2 z-40
-                  hidden -translate-y-1/2
-
-                  md:grid lg:right-2 lg:size-13
-                `}
-              >
-                <ChevronRight size={25} strokeWidth={1.8} />
-              </button>
-            )}
           </div>
-          {/* =====================================
-              03. CINEMATIC PAGINATION
-          ===================================== */}
+          <h3 className="text-center font-serif text-xl font-bold text-primary-text sm:text-2xl">
+            {videos[activeIndex].title}
+          </h3>
           {total > 1 && (
-            <div className="flex flex-wrap items-center justify-center gap-1">
+            <div className="mt-3 flex items-center justify-center gap-1 sm:gap-3">
+              <button type="button" onClick={previousSlide} aria-label="Previous celebration video" className={navigationClass}>
+                <ChevronLeft size={22} />
+              </button>
               {videos.map((video, index) => (
                 <button
-                  key={`${video.src}-dot-${index}`}
+                  key={video.src}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Go to slide ${index + 1}`}
+                  onClick={() => selectSlide(index)}
+                  aria-label={`Go to ${video.title}`}
                   aria-current={activeIndex === index ? "true" : undefined}
-                  className="flex h-8 min-w-6 items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-royal-purple"
+                  className="grid h-11 min-w-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-royal-purple"
                 >
-                  <span
-                    className={`
-                      h-1.5 rounded-full
-
-                      transition-all duration-300
-
-                      motion-reduce:transition-none
-
-                      ${
-                        activeIndex === index
-                          ? `
-                            w-8 bg-linear-to-r
-                            from-[#B58B32]
-                            via-[#EBD58A]
-                            to-[#B58B32]
-                            shadow-[0_0_10px_rgba(215,182,75,0.5)]
-                          `
-                          : `
-                            w-2
-                            bg-royal-purple/20
-                          `
-                      }
-                    `}
-                  />
+                  <span className={`h-2 rounded-full motion-safe:transition-all ${activeIndex === index ? "w-6 bg-royal-purple" : "w-2 bg-royal-purple/25"}`} />
                 </button>
               ))}
+              <button type="button" onClick={nextSlide} aria-label="Next celebration video" className={navigationClass}>
+                <ChevronRight size={22} />
+              </button>
+              {!reducedMotion && (
+                <button
+                  type="button"
+                  onClick={() => setAutoRotate((value) => !value)}
+                  aria-label={autoRotate ? "Pause video rotation" : "Resume video rotation"}
+                  className={navigationClass}
+                >
+                  {autoRotate ? <Pause size={16} /> : <Play size={16} />}
+                </button>
+              )}
             </div>
           )}
         </div>

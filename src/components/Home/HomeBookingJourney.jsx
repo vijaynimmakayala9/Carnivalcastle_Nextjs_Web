@@ -27,6 +27,7 @@ const bookingSteps = [
     title: "Location & date",
     label: "Find your destination",
     description: "Choose your preferred location and celebration date.",
+    caption: "Pick a venue and date.",
     icon: MapPin,
     color: "#793A9B",
     background: "#F2E5FA",
@@ -36,6 +37,7 @@ const bookingSteps = [
     title: "Theatre & time slot",
     label: "Choose your space",
     description: "Select your favourite private theatre and time slot.",
+    caption: "Choose your theatre and time.",
     icon: Clapperboard,
     color: "#365BA5",
     background: "#E8EEFF",
@@ -45,6 +47,7 @@ const bookingSteps = [
     title: "Choose occasion",
     label: "Make it personal",
     description: "Pick the special occasion you want to celebrate.",
+    caption: "Tell us what you're celebrating.",
     icon: PartyPopper,
     color: "#B33F75",
     background: "#FCE7F1",
@@ -54,6 +57,7 @@ const bookingSteps = [
     title: "Cake & add-ons",
     label: "Add some magic",
     description: "Personalise your celebration with cakes and add-ons.",
+    caption: "Add a cake and personal touches.",
     icon: Cake,
     color: "#A66C24",
     background: "#FFF2DA",
@@ -63,6 +67,7 @@ const bookingSteps = [
     title: "Booking summary",
     label: "Your celebration awaits",
     description: "Review your selections and complete the booking review.",
+    caption: "Review your booking details.",
     icon: Wallet,
     color: "#34745B",
     background: "#E4F5EC",
@@ -72,7 +77,9 @@ const STEP_INTERVAL = 1600;
 export default function HomeBookingJourney() {
   const journeyRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof window !== "undefined" && !("IntersectionObserver" in window),
+  );
   const [isPlaying, setIsPlaying] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -93,11 +100,7 @@ export default function HomeBookingJourney() {
 
   useEffect(() => {
     const element = journeyRef.current;
-    if (!element) return;
-    if (!("IntersectionObserver" in window)) {
-      setIsVisible(true);
-      return;
-    }
+    if (!element || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
@@ -143,7 +146,7 @@ export default function HomeBookingJourney() {
             SECTION HEADING
         ============================== */}
         <div data-scroll-reveal="up" className="mb-4 text-center sm:mb-6">
-          <div className="mb-3 flex items-center justify-center gap-3">
+          <div className="mb-3 hidden items-center justify-center gap-3 lg:flex">
             <span className="h-px w-8 bg-luxury-gold" />
             <Crown size={19} className="text-luxury-gold" />
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal-purple sm:text-xs">
@@ -153,14 +156,17 @@ export default function HomeBookingJourney() {
           </div>
           <h2
             id="booking-journey-heading"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-serif text-3xl font-bold leading-tight text-primary-text sm:text-4xl lg:text-5xl"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-serif text-2xl font-bold leading-tight text-primary-text sm:text-3xl lg:text-5xl"
           >
+            <span className="lg:hidden">Your booking <em className="text-royal-purple">journey</em></span>
+            <span className="hidden items-center gap-3 lg:flex">
             <FestivalAccent />
             Your journey to
             <span className="italic text-royal-purple">celebration</span>
             <FestivalAccent />
+            </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-secondary-text sm:text-base">
+          <p className="mx-auto mt-4 hidden max-w-xl text-sm lg:block leading-relaxed text-secondary-text sm:text-base">
             You dream it. We make it happen. Plan your unforgettable celebration
             in just five simple steps.
           </p>
@@ -209,13 +215,72 @@ export default function HomeBookingJourney() {
               />
             </svg>
           </div>
-          {/* Mobile and tablet vertical pathway */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-16 left-[26px] top-16 -z-10 border-l-2 border-dashed border-luxury-gold/60 sm:left-1/2 lg:hidden"
-          />
-          {/* All booking steps */}
-          <ol className="grid gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-0">
+          <ol className="mx-auto max-w-lg space-y-4 lg:hidden">
+            {bookingSteps.map((step, index) => {
+              const Icon = step.icon;
+              const left = index % 2 === 0;
+              const active = activeStep === index;
+              return (
+                <li key={step.id} className="relative">
+                  {index < bookingSteps.length - 1 && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      className={`pointer-events-none absolute top-1/2 -z-10 h-[calc(50%_+_1rem)] w-[13%] overflow-visible text-[#BB8A31] ${
+                        left ? "right-[5%]" : "left-[5%] -scale-x-100"
+                      }`}
+                    >
+                      <path
+                        d="M0 0 H42 Q100 0 100 38 V100"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeWidth="2"
+                        strokeDasharray="2 5"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveStep(index);
+                      setIsPlaying(false);
+                    }}
+                    aria-pressed={active}
+                    className={`relative flex w-[83%] items-center gap-3 rounded-2xl border px-3 py-3 text-left shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple motion-safe:transition-colors motion-safe:duration-500 sm:p-4
+                      ${left ? "mr-auto" : "ml-auto"}
+                      ${active
+                        ? "border-luxury-gold bg-royal-purple text-white shadow-lg shadow-royal-purple/15"
+                        : "border-royal-purple/10 bg-brand-white text-primary-text"
+                      }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`grid size-10 shrink-0 place-items-center rounded-xl sm:size-12 ${
+                        active ? "bg-light-gold text-deep-purple" : "bg-light-lavender text-royal-purple"
+                      }`}
+                    >
+                      <Icon size={21} strokeWidth={1.75} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className={`block text-[10px] font-bold uppercase tracking-[0.16em] ${active ? "text-light-gold" : "text-royal-purple"}`}>
+                        Step {String(step.id).padStart(2, "0")}
+                      </span>
+                      <span className="block font-serif text-lg font-bold leading-tight sm:text-xl">
+                        {step.title}
+                      </span>
+                      <span className={`mt-1 block text-xs leading-4 sm:text-sm ${active ? "text-white/90" : "text-secondary-text"}`}>
+                        {step.caption}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <ol className="hidden lg:grid lg:grid-cols-5">
             {bookingSteps.map((step, index) => {
               const Icon = step.icon;
               const isActive = activeStep === index;
@@ -471,7 +536,7 @@ export default function HomeBookingJourney() {
           className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:mt-5"
         >
           {/* Step indicators */}
-          <div className="flex items-center justify-center gap-1">
+          <div className="hidden items-center justify-center gap-1 lg:flex">
             {bookingSteps.map((step, index) => (
               <button
                 key={step.id}
@@ -511,10 +576,17 @@ export default function HomeBookingJourney() {
             </button>
           )}
         </div>
+        <Link
+          href="/booknow"
+          className="mx-auto mt-4 flex min-h-12 w-full max-w-lg items-center justify-center gap-2 rounded-xl bg-linear-to-r from-royal-purple to-deep-purple px-4 text-sm font-bold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple lg:hidden"
+        >
+          Start your booking
+          <ArrowUpRight size={18} className="text-light-gold" aria-hidden="true" />
+        </Link>
         {/* ==============================
             PREMIUM BOOKING CTA
         ============================== */}
-        <div className="relative mx-auto mt-4 max-w-5xl sm:mt-6">
+        <div className="relative mx-auto mt-4 hidden max-w-5xl sm:mt-6 lg:block">
           {/* Ambient golden lighting */}
           <div
             aria-hidden="true"

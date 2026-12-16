@@ -12,7 +12,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  FestivalAccent,
   FestivalStripe,
 } from "@/components/Global/FestivalExperience";
 
@@ -46,11 +45,11 @@ const mosaicLayouts = {
     "col-span-1 md:col-span-3",
   ],
   6: [
-    "col-span-2 md:col-span-6 md:row-span-2",
-    "col-span-1 md:col-span-6",
+    "col-span-2 md:col-span-5",
+    "col-span-1 md:col-span-2",
+    "col-span-1 md:col-span-5",
     "col-span-1 md:col-span-3",
     "col-span-1 md:col-span-3",
-    "col-span-1 md:col-span-6",
     "col-span-2 md:col-span-6",
   ],
   7: [
@@ -239,15 +238,23 @@ export default function Gallery({ images = [], previewLimit }) {
       {/* =====================================
           ROYAL PHOTO COLLECTION
       ===================================== */}
-      <div className="royal-mosaic-grid space-y-2.5 sm:space-y-3">
+      <div className="royal-mosaic-grid space-y-2.5 sm:space-y-3 lg:space-y-4">
         {photoGroups.map((group, groupIndex) => (
           <div
             key={`photo-group-${groupIndex}`}
-            className="grid grid-cols-2 gap-2.5 auto-rows-[clamp(8rem,36vw,13rem)] sm:gap-3 md:grid-cols-12 md:auto-rows-[clamp(11rem,18vw,17rem)] lg:gap-4"
+            className={`grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-12 lg:gap-4 ${
+              group.length === 6
+                ? "auto-rows-[min(55vw,22rem)] md:grid-rows-[min(25vw,20rem)_min(31vw,25rem)]"
+                : "auto-rows-[clamp(8rem,36vw,13rem)] md:auto-rows-[clamp(11rem,18vw,17rem)]"
+            }`}
           >
             {group.map((image, position) => {
               const photoIndex = groupIndex * MOSAIC_SIZE + position;
-              const featured = position === 0;
+              const layout = getPhotoLayout(position, group.length);
+              const mobileWidth = layout.startsWith("col-span-2") ? 96 : 48;
+              const desktopWidth = layout.includes("md:col-span-12")
+                ? 100
+                : /md:col-span-[23]$/.test(layout) ? 25 : 60;
               return (
                 <button
                   data-scroll-reveal="fade"
@@ -256,138 +263,21 @@ export default function Gallery({ images = [], previewLimit }) {
                   type="button"
                   onClick={(event) => openGallery(event, photoIndex)}
                   aria-label={`Open celebration photo ${photoIndex + 1} of ${images.length}`}
-                  className={`
-                    royal-mosaic-photo group relative isolate
-                    block h-full min-h-0 w-full min-w-0
-                    overflow-hidden rounded-xl
-
-                    bg-linear-to-br
-                    from-[#B58B32]
-                    via-[#F5E4A5]
-                    to-[#B58B32]
-
-                    p-[2px]
-
-                    text-left shadow-sm
-
-                    transition-shadow duration-500
-
-                    hover:shadow-[0_8px_25px_rgba(81,10,104,0.22)]
-
-                    focus-visible:outline-2
-                    focus-visible:outline-offset-2
-                    focus-visible:outline-royal-purple
-
-                    sm:rounded-2xl sm:p-[3px]
-
-                    ${getPhotoLayout(position, group.length)}
-                  `}
+                  className={`group relative isolate h-full w-full overflow-hidden rounded-xl bg-light-lavender focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple sm:rounded-2xl ${layout}`}
                 >
-                  {/* =================================
-                      DOUBLE GOLD PHOTO FRAME
-                  ================================= */}
-                  <div className="relative h-full w-full overflow-hidden rounded-[10px] bg-brand-white p-[2px] sm:rounded-[13px]">
-                    <div className="relative isolate h-full w-full overflow-hidden rounded-lg bg-deep-purple sm:rounded-[11px]">
-                      {/* Main photograph */}
-                      <Image
-                        src={image}
-                        fill
-                        alt={`Celebration gallery photo ${photoIndex + 1}`}
-                        sizes={
-                          featured
-                            ? "(max-width: 767px) 96vw, (max-width: 1279px) 48vw, 620px"
-                            : "(max-width: 767px) 48vw, (max-width: 1279px) 50vw, 620px"
-                        }
-                        className="object-cover object-center transition-transform duration-1000 ease-out motion-safe:group-hover:scale-110"
-                      />
-                      {/* Cinematic photograph gradient */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-black/10 transition-opacity duration-500 group-hover:opacity-90"
-                      />
-                      {/* Interior gold frame */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-1.5 z-10 rounded-md border border-white/30 transition-colors duration-500 group-hover:border-light-gold/80 sm:inset-2 sm:rounded-lg"
-                      />
-                      {/* Decorative corner ornaments */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-2.5 top-2.5 z-10 size-4 rounded-tl-sm border-l border-t border-light-gold/90 sm:left-3 sm:top-3 sm:size-6"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-2.5 right-2.5 z-10 size-4 rounded-br-sm border-b border-r border-light-gold/90 sm:bottom-3 sm:right-3 sm:size-6"
-                      />
-                      {/* =================================
-                          FESTIVAL PHOTO BADGE
-                      ================================= */}
-                      <div className="absolute left-3 top-3 z-20 grid size-7 place-items-center rounded-full border border-light-gold/70 bg-deep-purple/65 text-light-gold backdrop-blur-md sm:size-8">
-                        <FestivalAccent />
-                      </div>
-                      {/* =================================
-                          PHOTO NUMBER
-                      ================================= */}
-                      <div className="absolute right-3 top-3 z-20 rounded-full border border-white/20 bg-black/30 px-2 py-1 text-[9px] font-semibold tracking-wider text-white backdrop-blur-sm sm:text-[10px]">
-                        {formatNumber(photoIndex + 1)}
-                      </div>
-                      {/* =================================
-                          EXPAND ICON
-                      ================================= */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 z-20 grid place-items-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-                      >
-                        <div className="grid size-12 place-items-center rounded-full border border-light-gold/80 bg-deep-purple/60 text-light-gold shadow-lg backdrop-blur-md transition-transform duration-500 motion-safe:scale-75 motion-safe:group-hover:scale-100 motion-safe:group-focus-visible:scale-100 sm:size-14">
-                          <Maximize size={22} strokeWidth={1.6} />
-                        </div>
-                      </div>
-                      {/* =================================
-                          CINEMATIC PHOTO CAPTION
-                      ================================= */}
-                      <div
-                        className={`
-                          absolute inset-x-0 bottom-0
-                          z-20 flex items-end
-                          justify-between gap-2
-
-                          p-3 sm:p-4
-
-                          ${featured ? "lg:p-3" : ""}
-                        `}
-                      >
-                        <div className="min-w-0">
-                          <p className="text-[8px] font-bold uppercase tracking-[0.12em] text-light-gold sm:text-[9px]">
-                            Carnival Castle
-                          </p>
-                          <p
-                            className={`
-                              mt-0.5 font-serif
-                              font-bold leading-tight
-                              text-white
-
-                              ${featured ? "text-lg sm:text-2xl lg:text-3xl" : "text-xs sm:text-sm"}
-                            `}
-                          >
-                            {featured ? "Moments of magic" : "Royal memories"}
-                          </p>
-                        </div>
-                        <span
-                          aria-hidden="true"
-                          className="grid size-7 shrink-0 place-items-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-luxury-gold group-hover:text-deep-purple sm:size-9"
-                        >
-                          <Maximize size={14} strokeWidth={1.7} />
-                        </span>
-                      </div>
-                      {/* =================================
-                          MOVING GOLDEN SHINE
-                      ================================= */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -left-full top-0 z-30 h-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/20 to-transparent transition-[left] duration-1000 group-hover:left-[150%] motion-reduce:hidden"
-                      />
-                    </div>
-                  </div>
+                  <Image
+                    src={image}
+                    fill
+                    alt=""
+                    sizes={`(max-width: 767px) ${mobileWidth}vw, min(${desktopWidth}vw, ${desktopWidth * 12.8}px)`}
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-opacity pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  >
+                    <Maximize size={17} />
+                  </span>
                 </button>
               );
             })}
