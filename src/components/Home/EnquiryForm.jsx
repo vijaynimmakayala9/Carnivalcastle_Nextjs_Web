@@ -10,9 +10,9 @@ import {
   MessageSquare,
   ChevronDown,
   ArrowRight,
-  Clapperboard,
-  Cake,
-  Heart,
+  MapPin,
+  MessageCircle,
+  Instagram,
   ShieldCheck,
   CheckCircle2,
   Info,
@@ -25,32 +25,7 @@ import {
   FestivalCTAIcon,
 } from "@/components/Global/FestivalExperience";
 
-/* =========================================
-   CELEBRATION BENEFITS
-========================================= */
-
-const celebrationBenefits = [
-  {
-    icon: Clapperboard,
-    title: "Private celebration spaces",
-    description: "Your own special world",
-  },
-  {
-    icon: PartyPopper,
-    title: "Personalised decorations",
-    description: "Designed around your occasion",
-  },
-  {
-    icon: Cake,
-    title: "Custom celebration cakes",
-    description: "A little sweetness for your day",
-  },
-  {
-    icon: Heart,
-    title: "Unforgettable memories",
-    description: "Moments worth celebrating",
-  },
-];
+import { locations, site } from "@/data/site";
 
 /* =========================================
    OCCASION OPTIONS
@@ -219,17 +194,16 @@ export default function EnquiryForm() {
             {/* Invitation title */}
             <div className="min-w-0">
               <p className="mb-1 text-[8px] font-bold uppercase tracking-[0.18em] text-light-gold sm:text-[10px] lg:mb-2">
-                An invitation to celebrate
+                Private theatres in Hyderabad
               </p>
               <h3 className="font-serif text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-                Your moments.
-                <span className="block italic text-light-gold">Our magic.</span>
+                {site.name}
               </h3>
             </div>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-white/80 sm:text-sm lg:mt-4 lg:text-center">
-            From the smallest details to the biggest surprises, make your
-            celebration truly unforgettable with Carnival Castle.
+            Plan a birthday, anniversary or proposal in a private theatre. Our team
+            can personalise the decorations, cake and menu for your celebration.
           </p>
           {/* Golden divider */}
           <div
@@ -240,40 +214,52 @@ export default function EnquiryForm() {
             <span className="size-1.5 rotate-45 bg-light-gold" />
             <span className="h-px flex-1 bg-linear-to-l from-transparent to-light-gold/60" />
           </div>
-          {/* =====================================
-              CELEBRATION BENEFITS
-          ===================================== */}
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-3">
-            {celebrationBenefits.map((benefit) => {
-              const Icon = benefit.icon;
-              return (
-                <div
-                  key={benefit.title}
-                  className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-2 transition-colors duration-300 hover:border-light-gold/40 hover:bg-white/10 sm:gap-3 sm:p-3"
+          <div className="relative flex flex-1 flex-col justify-center gap-4 pb-3">
+            <a
+              href={`tel:${site.phone}`}
+              className="flex items-center gap-3 rounded-xl border border-light-gold/30 bg-white/5 p-3 hover:bg-white/10"
+            >
+              <Phone size={21} className="text-light-gold" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-light-gold">Call our team</span>
+                <span className="text-lg font-bold">
+                  {site.phone.replace(/^(\+91)(\d{5})(\d{5})$/, "$1 $2 $3")}
+                </span>
+              </span>
+            </a>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { label: "WhatsApp", href: site.whatsapp, Icon: MessageCircle },
+                { label: "Instagram", href: site.instagram, Icon: Instagram },
+              ].map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/20 py-3 text-sm font-semibold hover:bg-white/10"
                 >
-                  <div className="grid size-8 shrink-0 place-items-center rounded-lg border border-light-gold/30 bg-light-gold/10 text-light-gold sm:size-10">
-                    <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold leading-snug text-white sm:text-xs">
-                      {benefit.title}
-                    </p>
-                    <p className="mt-1 hidden text-[11px] leading-snug text-white/65 lg:block">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          {/* Royal signature */}
-          <div className="mt-auto hidden pt-3 text-center lg:block">
-            <p className="font-serif text-lg italic text-light-gold">
-              Celebrate beautifully.
-            </p>
-            <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.25em] text-white/60">
-              The Carnival Castle experience
-            </p>
+                  <Icon size={18} className="text-light-gold" aria-hidden="true" />
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div>
+              <h4 className="mb-1 text-sm font-bold text-light-gold">Get directions</h4>
+              {locations.map(({ name, map }) => (
+                <a
+                  key={name}
+                  href={map}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 border-b border-white/15 py-3 text-sm last:border-0 hover:text-light-gold"
+                >
+                  <MapPin size={16} className="shrink-0 text-light-gold" aria-hidden="true" />
+                  {name}
+                  <ArrowRight size={16} className="ml-auto shrink-0 -rotate-45" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </aside>
         {/* =====================================
