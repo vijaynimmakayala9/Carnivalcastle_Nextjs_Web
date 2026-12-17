@@ -2,7 +2,7 @@ import Login from "@/components/Login/Login";
 import { metadataFor } from "@/lib/seo";
 export const metadata = metadataFor(
   "Sign in",
-  "Customer account preview",
+  "Sign in with a WhatsApp verification code",
   "/login",
   false,
 );

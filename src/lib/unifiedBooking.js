@@ -13,6 +13,29 @@ export const flow = [
   ["/addonscomponent", "Add-ons"],
   ["/bookingsummary", "Summary"],
 ];
+export function bookingProgress(state) {
+  if (state.status === "success") return null;
+  const quick = state.bookingType === "quick";
+  const started = quick || state.location || state.date || state.theatre ||
+    state.slot || state.occasion || state.person || state.customer.name ||
+    state.customer.phone || state.customer.email || state.guests !== 2 ||
+    state.plan !== "Standard" || Object.keys(state.extras).length;
+  if (!started) return null;
+
+  const summary = flow.length - 1;
+  const missing = issues(state, summary)[0];
+  // Package defaults and optional extras cannot tell us which step was visited.
+  const index = missing?.[2] ?? (quick || state.status === "fail"
+    ? summary
+    : Math.min(summary, Math.max(4, state.bookingStep ?? 0)));
+  return {
+    index,
+    href: flow[quick ? summary : index][0],
+    label: flow[index][1],
+    retry: state.status === "fail" && !missing,
+  };
+}
+
 export const includedIds = (plan) => [
   "fog",
   "photo",

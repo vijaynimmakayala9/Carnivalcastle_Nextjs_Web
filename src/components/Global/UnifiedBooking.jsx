@@ -88,6 +88,7 @@ export default function UnifiedBooking({ index }) {
         },
       });
     }
+    dispatch({ type: "bookingStep", index });
     if (params.get("rewards") === "1") scroll("booking-discounts");
     else scroll(params.get("focus") || "booking-content");
   }, [ready, index, dispatch, state]);
@@ -493,7 +494,7 @@ export default function UnifiedBooking({ index }) {
                     className="underline"
                     href="/login?return=booking&earn=1"
                   >
-                    Open an account preview
+                    Sign in with WhatsApp
                   </Link>{" "}
                   and return to this booking.
                 </p>

@@ -1,5 +1,6 @@
 import { demo, locations, theaters, occasions, site } from "../data/site.js";
 import {
+  bookingAccount,
   activeOffer,
   discounts,
   normalizeLedger,
@@ -7,8 +8,9 @@ import {
   code,
 } from "./bookingPromotions.js";
 import { findOffer } from "../data/bookingOffers.js";
-import { rewardConfig, previewAccounts } from "../data/rewards.js";
+import { rewardConfig } from "../data/rewards.js";
 export const initial = {
+  bookingStep: 0,
   location: "",
   date: "",
   theatre: "",
@@ -87,6 +89,7 @@ export function normalize(value = {}) {
   );
   return {
     ...initial,
+    bookingStep: Number.isInteger(v.bookingStep) ? v.bookingStep : 0,
     location: locations.some((l) => l.name === v.location) ? v.location : "",
     date:
       typeof v.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.date)
@@ -131,7 +134,7 @@ export function normalize(value = {}) {
         ? Math.max(0, Math.floor(Number(v.rewardPoints) || 0))
         : 0,
     referral: code(v.referral),
-    accountId: previewAccounts.some((a) => a.id === v.accountId)
+    accountId: bookingAccount(v.accountId)
       ? v.accountId
       : "",
     ledger: normalizeLedger(v.ledger),
@@ -143,6 +146,8 @@ export function normalize(value = {}) {
   };
 }
 export function reducer(state, action) {
+  if (action.type === "bookingStep")
+    return { ...state, bookingStep: action.index };
   if (action.type === "account")
     return normalize({
       ...state,

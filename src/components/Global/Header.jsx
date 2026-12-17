@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   Menu,
@@ -53,19 +53,19 @@ const mainLinks = [
   ["Blogs", "/blogs", BookOpen],
   ["FAQs", "/faqs", CircleHelp],
   ["Enquiry", "/enquiry", Mail],
+  ["My Profile", "/profile", UserRound],
 ];
 const moreLinks = [
   ["Refund Policy", "/refund-policy", ShieldCheck],
-  ["My Bookings", "/profile", UserRound],
   ["Reviews", "/reviews", Star],
   ["Terms & Conditions", "/terms", ShieldCheck],
   ["Privacy Policy", "/privacy-policy", ShieldCheck],
 ];
 const pick = (hrefs) =>
   hrefs.map((h) => mainLinks.find(([, href]) => href === h));
-// Desktop bar: four links left of the castle gate, three right of it.
-const leftLinks = pick(["/", "/locations", "/occasions", "/packages"]);
-const rightLinks = pick(["/addons", "/gallery", "/services"]);
+// Desktop links on either side of the castle gate.
+const leftLinks = pick(["/", "/about", "/locations", "/occasions", "/packages"]);
+const rightLinks = pick(["/addons", "/gallery", "/services", "/profile"]);
 const barHrefs = [...leftLinks, ...rightLinks].map(([, href]) => href);
 const overflowMain = mainLinks.filter(([, href]) => !barHrefs.includes(href));
 const bottomLinks = [
@@ -116,12 +116,21 @@ const styles = `
 @media (prefers-reduced-motion:reduce){.cc-curtain{display:none}.cc-rise{animation:none}}
 `;
 
+function Curtains() {
+  return (
+    <>
+      <div aria-hidden="true" className="cc-curtain cc-curtain-l" />
+      <div aria-hidden="true" className="cc-curtain cc-curtain-r" />
+    </>
+  );
+}
+
 function TicketButton({ onClick, className = "" }) {
   return (
     <Link
       href="/booknow"
       onClick={onClick}
-      className={`cc-ticket inline-flex min-h-12 shrink-0 items-center gap-3 bg-luxury-gold px-5 font-bold text-deep-purple transition-colors hover:bg-light-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-gold ${className}`}
+      className={`cc-ticket inline-flex min-h-12 shrink-0 items-center gap-2 bg-luxury-gold px-3 2xl:gap-3 2xl:px-5 font-bold text-deep-purple transition-colors hover:bg-light-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-gold ${className}`}
     >
       <Ticket size={20} />
       <span
@@ -146,6 +155,23 @@ export default function Header() {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
+  const introRef = useRef(null);
+  const visitedHome = useRef(false);
+
+  useLayoutEffect(() => {
+    if (path !== "/" || visitedHome.current) return;
+    visitedHome.current = true;
+    try {
+      if (sessionStorage.getItem("cc-home-intro")) return;
+      sessionStorage.setItem("cc-home-intro", "seen");
+      if (sessionStorage.getItem("cc-festival-effects") === "off") return;
+    } catch {
+      // The persistent header still tracks visits when storage is blocked.
+    }
+    if (effects && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      introRef.current.hidden = false;
+    }
+  }, [path, effects]);
 
   const isActive = (href) => {
     if (href === "/") return path === "/";
@@ -311,6 +337,20 @@ export default function Header() {
   return (
     <>
       <style>{styles}</style>
+      {path === "/" && (
+        <div
+          ref={introRef}
+          hidden
+          aria-hidden="true"
+          style={navigationColors}
+          className="pointer-events-none fixed inset-0 z-[100] overflow-hidden"
+          onAnimationEnd={(event) => {
+            event.currentTarget.hidden = true;
+          }}
+        >
+          <Curtains />
+        </div>
+      )}
       <header
         className={`sticky top-0 z-40 w-full transition-transform duration-300 ease-in-out motion-reduce:transition-none ${showHeader || drawerOpen || moreOpen ? "translate-y-0" : "-translate-y-[calc(100%+4rem)]"}`}
         data-festival-theme={active}
@@ -396,15 +436,15 @@ export default function Header() {
           <nav
             data-header-row="navigation"
             aria-label="Main navigation"
-            className="relative mx-auto hidden h-[68px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-8 xl:grid"
+            className="relative mx-auto hidden h-[68px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 xl:grid 2xl:px-8"
           >
-            <div className="flex items-center justify-end gap-0.5 pr-12">
+            <div className="flex items-center justify-end gap-0.5 pr-5 2xl:pr-12">
               {leftLinks.map(navLink)}
             </div>
             <div className="relative -mb-12 self-end">
               {logoMedallion("size-28", 112)}
             </div>
-            <div className="relative flex items-center justify-start gap-0.5 pl-12">
+            <div className="relative flex items-center justify-start gap-0.5 pl-5 2xl:pl-12 [&>a:not(.cc-ticket)]:px-2 2xl:[&>a:not(.cc-ticket)]:px-3">
               {rightLinks.map(navLink)}
               <div
                 ref={moreRef}
@@ -427,7 +467,7 @@ export default function Header() {
                   aria-expanded={moreOpen}
                   aria-controls="desktop-more-navigation"
                   onClick={() => setMoreOpen((value) => !value)}
-                  className={`flex items-center gap-1 rounded-lg px-3 py-3 2xl:px-4 text-[13px] font-semibold tracking-wide focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-gold ${isMoreActive || moreOpen ? "text-light-gold" : "text-white-text/85 hover:text-light-gold"}`}
+                  className={`flex items-center gap-1 rounded-lg px-2 py-3 2xl:px-3 text-[13px] font-semibold tracking-wide focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-gold ${isMoreActive || moreOpen ? "text-light-gold" : "text-white-text/85 hover:text-light-gold"}`}
                 >
                   Explore
                   <ChevronDown
@@ -463,7 +503,7 @@ export default function Header() {
                     </div>
                     <div>
                       <p className="px-3 pb-1 pt-2 text-xs font-bold text-light-gold">
-                        Account and policies
+                        Reviews and policies
                       </p>
                       {moreLinks.map(([label, href, Icon]) => (
                         <Link
@@ -492,18 +532,28 @@ export default function Header() {
           </nav>
 
           {/* Mobile: menu left, castle gate centre, themes and booking right */}
-          <div className="relative grid h-14 grid-cols-[1fr_auto_1fr] items-center px-3 pt-[env(safe-area-inset-top)] sm:px-5 xl:hidden">
-            <button
-              type="button"
-              aria-label="Open navigation menu"
-              aria-haspopup="dialog"
-              aria-controls="navigation-drawer"
-              aria-expanded={drawerOpen && panel === "menu"}
-              onClick={(event) => openPanel("menu", event)}
-              className="grid size-11 place-items-center justify-self-start rounded-full border border-white-text/30 hover:bg-white-text/15 focus-visible:outline-2 focus-visible:outline-light-gold"
-            >
-              <Menu size={22} />
-            </button>
+          <div className="relative grid min-h-14 grid-cols-[1fr_auto_1fr] items-center px-3 pt-[env(safe-area-inset-top)] sm:px-5 xl:hidden">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                aria-haspopup="dialog"
+                aria-controls="navigation-drawer"
+                aria-expanded={drawerOpen && panel === "menu"}
+                onClick={(event) => openPanel("menu", event)}
+                className="grid size-11 place-items-center justify-self-start rounded-full border border-white-text/30 hover:bg-white-text/15 focus-visible:outline-2 focus-visible:outline-light-gold"
+              >
+                <Menu size={22} />
+              </button>
+              <Link
+                href="/profile"
+                aria-current={isActive("/profile") ? "page" : undefined}
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white-text/30 hover:bg-white-text/15 focus-visible:outline-2 focus-visible:outline-light-gold aria-current:border-luxury-gold aria-current:text-light-gold sm:px-4"
+              >
+                <UserRound size={20} />
+                <span className="sr-only text-sm font-semibold sm:not-sr-only">My Profile</span>
+              </Link>
+            </div>
             <div className="relative -mb-9 self-end">
               {logoMedallion("size-[68px]", 68)}
             </div>
@@ -525,7 +575,7 @@ export default function Header() {
                 aria-label="Book now"
                 className="cc-ticket flex h-10 items-center gap-1.5 bg-luxury-gold px-3.5 text-xs font-bold text-deep-purple focus-visible:outline-2 focus-visible:outline-light-gold"
               >
-                <Ticket size={16} /> Book
+                <Ticket size={16} /> <span className="hidden min-[400px]:inline">Book</span>
               </Link>
             </div>
           </div>
@@ -604,8 +654,7 @@ export default function Header() {
         }}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-[var(--nav-dark)] p-0 text-white-text motion-safe:transition-opacity motion-safe:duration-200 motion-safe:starting:opacity-0 backdrop:bg-black/60"
       >
-        <div aria-hidden="true" className="cc-curtain cc-curtain-l" />
-        <div aria-hidden="true" className="cc-curtain cc-curtain-r" />
+        <Curtains />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(255,243,191,0.22),transparent_70%)]"

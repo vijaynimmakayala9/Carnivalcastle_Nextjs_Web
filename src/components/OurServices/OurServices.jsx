@@ -393,46 +393,73 @@ export default function OurServices() {
               </li>
             ))}
           </ol>
-          <div className="mt-5 rounded-3xl border border-default-border bg-light-lavender p-3 sm:p-4">
-            <h2
-              data-scroll-reveal="up"
-              className="font-serif text-2xl font-bold text-deep-purple sm:text-3xl"
-            >
-              Explore our Hyderabad locations
-            </h2>
-            <p className="mt-2 text-secondary-text">
-              Choose a convenient branch and confirm your preferred services.
-            </p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-3">
-              {locations.map((location) => (
-                <a
-                  key={location.name}
-                  href={location.map}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-14 items-center gap-3 rounded-xl border border-default-border bg-brand-white p-4 font-semibold text-deep-purple hover:border-royal-purple focus-visible:outline-2 focus-visible:outline-royal-purple"
-                >
-                  <MapPin
-                    className="shrink-0 text-royal-purple"
-                    size={20}
-                    aria-hidden="true"
-                  />
-                  <span>{location.name}</span>
-                  <ArrowUpRight
-                    size={16}
-                    className="ml-auto shrink-0"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
+          <section
+            aria-labelledby="services-locations"
+            className="mt-10 grid overflow-hidden rounded-3xl bg-deep-purple text-white shadow-lg lg:grid-cols-2"
+          >
+            <div className="relative isolate flex flex-col items-start justify-end p-6 sm:p-10">
+              <Image
+                src="/images/a2.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 608px, 100vw"
+                className="-z-20 object-cover"
+              />
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-deep-purple via-deep-purple/85 to-deep-purple/25" />
+              <p className="mt-14 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-light-gold">
+                <MapPin size={16} aria-hidden="true" /> Hyderabad
+              </p>
+              <h2
+                id="services-locations"
+                className="mt-3 font-serif text-3xl font-bold sm:text-4xl"
+              >
+                Choose your theatre location
+              </h2>
+              <Link
+                href="/locations"
+                className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-luxury-gold px-5 text-sm font-bold text-deep-purple hover:bg-light-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Explore all theatres <ArrowRight size={18} aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              href="/locations"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-royal-purple underline underline-offset-4"
-            >
-              View theatre locations <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
+            <ul className="grid content-center divide-y divide-white/15 px-6 pb-3 sm:px-10 lg:py-6">
+              {locations.map(({ name, map }) => {
+                const [branch, detail] = name.split(" - ");
+                return (
+                  <li key={name}>
+                    <a
+                      href={map}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-3 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-gold sm:gap-5"
+                    >
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-luxury-gold/15 text-light-gold">
+                        <MapPin size={21} aria-hidden="true" />
+                      </span>
+                      <span className="flex flex-1 flex-col gap-1">
+                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="font-serif text-xl font-bold sm:text-2xl">{branch}</span>
+                          {detail && (
+                            <span className="rounded-full border border-luxury-gold/50 px-2 py-0.5 text-xs text-light-gold">
+                              {detail}
+                            </span>
+                          )}
+                        </span>
+                        <span className="text-sm text-white/80 group-hover:text-light-gold group-hover:underline">
+                          Open in Google Maps
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={21}
+                        className="shrink-0 text-light-gold motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         </div>
       </FestivalSection>
       <FestivalSection alternate>

@@ -1,4 +1,6 @@
 "use client";
+import BookingProgress from "./BookingProgress";
+import { authRequest } from "@/lib/authClient";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,14 +13,13 @@ import {
 } from "@/lib/bookingPromotions";
 import { totals, money } from "@/lib/booking";
 import { rewardConfig } from "@/data/rewards";
-import LogoLoader from "@/components/Global/LogoLoader";
+
 export default function ProfileDemo() {
-  const { state, dispatch, ready } = useBooking(),
+  const { state, dispatch, session, updateSession } = useBooking(),
     router = useRouter();
   const [tab, setTab] = useState("Rewards"),
     [points, setPoints] = useState(""),
     [message, setMessage] = useState("");
-  if (!ready) return <LogoLoader label="Opening your profile" />;
   const a = accountInfo(state),
     t = totals(state),
     o = activeOffer(state),
@@ -32,33 +33,21 @@ export default function ProfileDemo() {
             Math.floor(t.subtotal / rewardConfig.rupeesPerPoint),
           )
         : 0;
-  if (!a)
-    return (
-      <div className="cc-discount-box space-y-3">
-        <h2 className="font-serif text-2xl font-bold">Your account</h2>
-        <p>
-          Sign in to view bookings, points and referral rewards. This is a local
-          account preview, not real authentication.
-        </p>
-        <Link href="/login?return=profile" className="cc-gold-button">
-          Sign in
-        </Link>
-      </div>
-    );
+  if (!a) return null;
   return (
     <div className="space-y-3" data-no-motion>
       <div className="cc-booking-hero">
         <UserRound size={30} />
         <div>
-          <span className="cc-eyebrow">CUSTOMER ACCOUNT PREVIEW</span>
-          <h1>{a.name}</h1>
+          <span className="cc-eyebrow">{session.demo ? "TEST ACCOUNT" : "VERIFIED WHATSAPP NUMBER"}</span>
+          <h1>+91 ******{session.lastFour}</h1>
           <p>Manage your celebrations and rewards</p>
         </div>
       </div>
       <p className="cc-demo-note">
-        Fictional account and reward balance, stored in this browser tab. No
-        real account, points or reservations.
+        Your sign-in lasts 24 hours. Bookings and rewards are previews stored in this tab.
       </p>
+      <BookingProgress state={state} />
       <div className="grid grid-cols-2 gap-2">
         <div className="cc-discount-box">
           <Coins size={23} />
@@ -215,7 +204,14 @@ export default function ProfileDemo() {
         </Link>
         <button
           className="cc-profile-tab"
-          onClick={() => dispatch({ type: "account", id: "" })}
+          onClick={async () => {
+            try {
+              await authRequest({ action: "logout" });
+              updateSession(null);
+            } catch {
+              setMessage("Could not sign out. Please try again.");
+            }
+          }}
         >
           Sign out
         </button>

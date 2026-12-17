@@ -1,20 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import Image from "next/image";
+import ExtraArtwork from "./ExtraArtwork";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Cake,
-  Camera,
   Check,
-  Flower2,
   Gift,
   Minus,
   Plus,
   ShoppingBag,
   Sparkles,
   Ticket,
-  Info,
 } from "lucide-react";
 import LogoLoader from "@/components/Global/LogoLoader";
 import {
@@ -26,33 +25,21 @@ import { demo, theaters } from "@/data/site";
 import { money, totals } from "@/lib/booking";
 
 const categories = [
-  {
-    id: "cake",
-    title: "Celebration cakes",
-    subtitle: "A sweet finishing touch",
-    icon: Cake,
-    colors: "from-[#672B51] to-[#A65C83]",
-  },
-  {
-    id: "addon",
-    title: "Celebration add-ons",
-    subtitle: "Make your moment extra special",
-    icon: Gift,
-    colors: "from-[#26083F] to-[#510A68]",
-  },
+  { id: "all", title: "All", icon: Sparkles },
+  { id: "cake", title: "Cakes", icon: Cake },
+  { id: "addon", title: "Extras", icon: Gift },
 ];
-const productIcons = {
-  cake: Cake,
-  "custom-cake": Cake,
-  bouquet: Flower2,
-  photo: Camera,
-  fog: Sparkles,
+const backgrounds = {
+  cake: "bg-[#ffe3dc]",
+  "custom-cake": "bg-[#ecdef9]",
+  bouquet: "bg-[#fad9e3]",
+  photo: "bg-[#ffeac3]",
+  fog: "bg-[#d8e4fa]",
 };
 const buttonBase =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple";
 
-function ExtraCard({ item, category, state, dispatch }) {
-  const Icon = productIcons[item.id] || category.icon;
+function ExtraCard({ item, state, dispatch }) {
   const quantity = state.extras[item.id] || 0;
   const selected = quantity > 0;
   const change = (delta) =>
@@ -65,33 +52,16 @@ function ExtraCard({ item, category, state, dispatch }) {
     <article
       className={`group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-brand-white shadow-sm transition-shadow hover:shadow-md ${selected ? "border-luxury-gold ring-1 ring-luxury-gold/50" : "border-default-border"}`}
     >
-      <div
-        className={`relative isolate grid h-24 place-items-center overflow-hidden bg-linear-to-br text-light-gold sm:h-28 ${category.colors}`}
-      >
-        <span
-          aria-hidden="true"
-          className="absolute size-32 rounded-full border border-light-gold/15"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute size-24 rounded-full border border-light-gold/25"
-        />
-        <span className="grid size-16 place-items-center rounded-full border border-light-gold/50 bg-white/10 shadow-lg">
-          <Icon size={32} strokeWidth={1.4} aria-hidden="true" />
-        </span>
+      <div className={`relative h-32 overflow-hidden p-2 sm:h-44 sm:p-3 ${backgrounds[item.id]}`}>
+        <ExtraArtwork id={item.id} />
         {selected && (
-          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-light-gold px-2 py-1 text-[10px] font-bold text-deep-purple">
+          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-deep-purple px-2 py-1 text-[10px] font-bold text-white">
             <Check size={12} /> Selected
           </span>
         )}
-        <Sparkles
-          aria-hidden="true"
-          size={15}
-          className="absolute bottom-3 right-4 text-light-gold/60"
-        />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-3">
-        <h3 className="font-serif text-base font-bold leading-snug text-deep-purple sm:text-lg">
+      <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
+        <h3 className="font-serif text-base font-bold leading-snug text-deep-purple sm:text-xl">
           {item.name}
         </h3>
         <p className="flex flex-wrap items-baseline gap-1">
@@ -100,7 +70,7 @@ function ExtraCard({ item, category, state, dispatch }) {
           </span>
           <span className="text-[11px] text-secondary-text">/ unit</span>
         </p>
-        <div className="mt-auto pt-1">
+        <div className="mt-auto pt-3">
           {selected ? (
             <div className="grid grid-cols-[44px_minmax(0,1fr)_44px] items-center overflow-hidden rounded-xl border border-royal-purple/25 bg-light-lavender">
               <button
@@ -134,81 +104,45 @@ function ExtraCard({ item, category, state, dispatch }) {
               type="button"
               aria-label={`Add ${item.name}`}
               onClick={() => change(1)}
-              className={`${buttonBase} w-full border border-luxury-gold bg-light-lavender text-royal-purple hover:bg-luxury-gold hover:text-deep-purple`}
+              className={`${buttonBase} w-full bg-royal-purple text-white hover:bg-luxury-gold hover:text-deep-purple`}
             >
               <Plus size={17} /> Add
             </button>
           )}
         </div>
-        {selected && (
-          <p className="text-right text-xs font-semibold text-royal-purple">
-            Subtotal: {money(item.price * quantity)}
-          </p>
-        )}
       </div>
     </article>
   );
 }
 
 function Extras({ state, dispatch }) {
+  const [filter, setFilter] = useState("all");
+  const items = demo.extras.filter((item) => filter === "all" || item.group === filter);
   return (
-    <div className="min-w-0 space-y-4">
-      {categories.map((category, index) => {
-        const items = demo.extras.filter((item) => item.group === category.id);
-        if (!items.length) return null;
-        const Icon = category.icon;
-        const count = items.reduce(
-          (sum, item) => sum + (state.extras[item.id] || 0),
-          0,
-        );
-        return (
-          <section
-            key={category.id}
-            id={`extras-${category.id}`}
-            aria-labelledby={`extras-title-${category.id}`}
-            className="scroll-mt-40 rounded-2xl border border-default-border bg-brand-white p-3 sm:p-4"
+    <section aria-label="Add-on catalogue">
+      <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter add-ons">
+        {categories.map(({ id, title, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={filter === id}
+            onClick={() => setFilter(id)}
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold sm:px-5 ${
+              filter === id
+                ? "border-deep-purple bg-deep-purple text-light-gold"
+                : "border-default-border bg-brand-white text-deep-purple hover:border-royal-purple"
+            }`}
           >
-            <div className="mb-3 flex items-center gap-3">
-              <span
-                className={`grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br text-light-gold ${category.colors}`}
-              >
-                <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-royal-purple">
-                  Collection 0{index + 1}
-                </p>
-                <h2
-                  id={`extras-title-${category.id}`}
-                  className="font-serif text-xl font-bold leading-tight text-deep-purple sm:text-2xl"
-                >
-                  {category.title}
-                </h2>
-                <p className="mt-0.5 text-xs text-secondary-text">
-                  {category.subtitle}
-                </p>
-              </div>
-              {count > 0 && (
-                <span className="shrink-0 rounded-full bg-light-lavender px-2 py-1 text-xs font-bold text-royal-purple">
-                  {count} selected
-                </span>
-              )}
-            </div>
-            <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 xl:grid-cols-3">
-              {items.map((item) => (
-                <ExtraCard
-                  key={item.id}
-                  item={item}
-                  category={category}
-                  state={state}
-                  dispatch={dispatch}
-                />
-              ))}
-            </div>
-          </section>
-        );
-      })}
-    </div>
+            <Icon size={16} aria-hidden="true" /> {title}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-3 max-[359px]:grid-cols-1 sm:gap-5 md:grid-cols-3">
+        {items.map((item) => (
+          <ExtraCard key={item.id} item={item} state={state} dispatch={dispatch} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -219,12 +153,12 @@ function Price({ state, selected, count }) {
     ["Package", t.plan],
     ["Extra guests", t.guests],
     ["Add-ons", t.extras],
-    ["Discount", -t.discount],
+    ...(t.discount ? [["Discount", -t.discount]] : []),
   ];
   return (
     <aside
-      aria-labelledby="estimate-title"
-      className="h-fit min-w-0 overflow-hidden rounded-3xl border border-luxury-gold/40 bg-brand-white shadow-lg lg:sticky lg:top-36"
+      id="estimate" aria-labelledby="estimate-title"
+      className="scroll-mt-36 h-fit min-w-0 overflow-hidden rounded-3xl border border-luxury-gold/40 bg-brand-white shadow-lg lg:sticky lg:top-36"
     >
       <div className="relative isolate overflow-hidden bg-linear-to-br from-[#510A68] to-[#26083F] p-4 text-white-text">
         <div
@@ -235,7 +169,7 @@ function Price({ state, selected, count }) {
           <Ticket size={18} /> Booking preview <FestivalAccent />
         </p>
         <h2 id="estimate-title" className="mt-2 font-serif text-2xl font-bold">
-          Your celebration
+          Booking estimate
         </h2>
         <p className="mt-1 text-xs text-white/75">
           {count} extra {count === 1 ? "item" : "items"} selected
@@ -303,7 +237,7 @@ function Price({ state, selected, count }) {
           href="/bookingsummary?source=addons"
           className={`${buttonBase} mt-3 w-full bg-linear-to-r from-[#D7B64B] via-[#F5E4A5] to-[#D7B64B] text-deep-purple hover:shadow-md`}
         >
-          Start booking <ArrowRight size={18} />
+          Continue to booking <ArrowRight size={18} />
         </Link>
         <p className="mt-3 text-center text-[11px] leading-relaxed text-secondary-text">
           Illustrative prices only. Not an actual offer or reservation.
@@ -343,64 +277,35 @@ export default function AddOns({ selectedTheatre } = {}) {
   return (
     <section
       data-no-motion
-      className="mx-auto w-full max-w-7xl px-3 py-3 sm:px-5 lg:px-8"
+      className="mx-auto w-full max-w-7xl px-3 pb-12 pt-10 sm:px-5 lg:px-8 lg:pt-14"
     >
       <FestivalBookingAccent />
-      <div className="relative isolate overflow-hidden rounded-3xl border border-luxury-gold/40 bg-linear-to-br from-[#510A68] via-[#35094B] to-[#190529] px-4 py-5 text-white-text sm:px-7 sm:py-6">
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 -top-24 -z-10 size-72 rounded-full border border-light-gold/20"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-12 -top-16 -z-10 size-56 rounded-full border border-light-gold/10"
-        />
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-3 flex flex-wrap items-center gap-2 text-xs text-light-gold"
-        >
-          <Link href="/" className="hover:underline">
-            Home
-          </Link>
+      <div className="relative isolate overflow-hidden rounded-3xl bg-deep-purple px-6 py-8 text-white sm:px-10 sm:py-12">
+        <div className="absolute inset-y-0 right-0 -z-10 w-full sm:w-3/5">
+          <Image src="/images/a2.webp" alt="" fill priority sizes="(max-width: 640px) 100vw, 740px" className="object-cover" />
+          <div className="absolute inset-0 bg-deep-purple/80 sm:bg-transparent sm:bg-linear-to-r sm:from-deep-purple sm:to-deep-purple/10" />
+        </div>
+        <nav aria-label="Breadcrumb" className="mb-5 flex gap-2 text-sm text-light-gold">
+          <Link href="/" className="hover:underline">Home</Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="font-semibold">
-            Add-ons
-          </span>
+          <span aria-current="page">Add-ons</span>
         </nav>
-        <p className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-light-gold sm:text-xs">
-          <Sparkles size={16} /> Personalise your celebration
-        </p>
-        <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-          Cakes & celebration <span className="text-light-gold">extras</span>
+        <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+          Celebration <span className="text-light-gold">add-ons</span>
         </h1>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-          Choose cakes, refreshments and special add-ons to make your
-          celebration uniquely yours.
-        </p>
-        <nav
-          aria-label="Add-on categories"
-          className="mt-4 flex flex-wrap gap-2"
-        >
-          {categories.map(({ id, title, icon: Icon }) => (
-            <a
-              key={id}
-              href={`#extras-${id}`}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-light-gold/30 bg-white/5 px-3 text-xs font-semibold text-light-gold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-light-gold"
-            >
-              <Icon size={15} />
-              {title}
-            </a>
-          ))}
-        </nav>
-      </div>
-      <div className="my-3 flex items-start gap-2 rounded-xl border border-gold-border bg-light-lavender p-3 text-xs leading-relaxed text-deep-purple sm:text-sm">
-        <Info size={17} className="mt-0.5 shrink-0 text-royal-purple" />
-        <p>
-          <strong>Booking preview only.</strong> No live availability, real
-          prices, reservations or payments.
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-white/90 sm:text-base">
+          Pick a cake, surprise someone with roses or capture the moment with a photographer.
         </p>
       </div>
-      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,330px)]">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 lg:mt-8">
+        <h2 className="font-serif text-2xl font-bold text-deep-purple sm:text-3xl">Choose your extras</h2>
+        <a href="#estimate" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-light-lavender px-4 text-sm font-semibold text-royal-purple lg:hidden">
+          <ShoppingBag size={16} /> <span aria-live="polite">{count} selected ? {money(totals(state).extras)}</span>
+          <ArrowRight size={15} />
+        </a>
+      </div>
+      <p className="mb-5 mt-1 text-sm text-secondary-text">Prices are estimates for a booking preview. No payment or reservation is made.</p>
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-9">
         <div className="min-w-0">
           <Extras state={state} dispatch={dispatch} />
           <div className="mt-4 flex flex-wrap justify-between gap-2">
@@ -409,12 +314,6 @@ export default function AddOns({ selectedTheatre } = {}) {
               className={`${buttonBase} border border-royal-purple/30 text-royal-purple hover:bg-light-lavender`}
             >
               <ArrowLeft size={17} /> Back to packages
-            </Link>
-            <Link
-              href="/bookingsummary?source=addons"
-              className={`${buttonBase} bg-royal-purple text-white-text hover:bg-deep-purple`}
-            >
-              Quick booking <ArrowRight size={17} />
             </Link>
           </div>
         </div>

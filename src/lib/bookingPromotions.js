@@ -37,8 +37,14 @@ export function eligibleCoupons(state, subtotal, date = day()) {
       matchesFields(c.fields, state),
   );
 }
+export function bookingAccount(id) {
+  if (typeof id === "string" && /^wa_[a-f0-9]{32}$/.test(id))
+    return { id, name: "WhatsApp user", points: 0, completed: 0,
+      referral: "CASTLE-" + id.slice(3, 11).toUpperCase() };
+  return previewAccounts.find((a) => a.id === id);
+}
 export function accountInfo(state) {
-  const a = previewAccounts.find((a) => a.id === state.accountId);
+  const a = bookingAccount(state.accountId);
   if (!a) return null;
   const records = (state.ledger || []).filter((r) => r.accountId === a.id);
   return {
@@ -103,7 +109,7 @@ export function normalizeLedger(value) {
           (r) =>
             r &&
             typeof r.id === "string" &&
-            previewAccounts.some((a) => a.id === r.accountId) &&
+            bookingAccount(r.accountId) &&
             Number.isInteger(r.earned) &&
             r.earned >= 0 &&
             Number.isInteger(r.redeemed) &&
