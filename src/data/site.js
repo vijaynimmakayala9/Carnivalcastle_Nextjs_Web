@@ -77,6 +77,34 @@ export const videos = [
   },
   { title: "Car entry", src: "/videos/Car_Entry.mp4" },
 ];
+export const videoTestimonials = {
+  home: [
+    { title: "A celebration reveal", src: "/videos/Private_Theatres.mp4", tag: "Private theatre", customer: "Carnival Castle guest", location: "Hyderabad", occasion: "Private celebration" },
+    { title: "A magical birthday", src: "/videos/Kids_Birthday.mp4", tag: "Kids celebration", customer: "Carnival Castle guest", location: "Hyderabad", occasion: "Kids birthday" },
+    { title: "Joy for the little one", src: "/videos/Little_bundle_of_joy_Svojass.mp4", tag: "Family moments", customer: "Carnival Castle guest", location: "Hyderabad", occasion: "Family celebration" },
+    { title: "The grand entrance", src: "/videos/Car_Entry.mp4", tag: "Surprise entry", customer: "Carnival Castle guest", location: "Hyderabad", occasion: "Surprise celebration" },
+  ],
+  birthday: [
+    { title: "Birthday celebration", src: "/videos/Kids_Birthday.mp4", tag: "Birthday moments" },
+    { title: "Grand surprise entry", src: "/videos/Car_Entry.mp4", tag: "Special reveal" },
+  ],
+  kids: [
+    { title: "Kids birthday joy", src: "/videos/Kids_Birthday.mp4", tag: "Kids party" },
+    { title: "A little bundle of joy", src: "/videos/Little_bundle_of_joy_Svojass.mp4", tag: "Family celebration" },
+  ],
+  anniversary: [
+    { title: "An intimate celebration", src: "/videos/Private_Theatres.mp4", tag: "Anniversary" },
+    { title: "A memorable entrance", src: "/videos/Car_Entry.mp4", tag: "Romantic reveal" },
+  ],
+  proposals: [
+    { title: "The big question", src: "/videos/Private_Theatres.mp4", tag: "Proposal" },
+    { title: "A perfect surprise", src: "/videos/Car_Entry.mp4", tag: "Surprise moment" },
+  ],
+  "bride-to-be": [
+    { title: "Bride-to-be celebration", src: "/videos/Private_Theatres.mp4", tag: "Pre-wedding" },
+    { title: "Joyful family moments", src: "/videos/Little_bundle_of_joy_Svojass.mp4", tag: "Celebrate together" },
+  ],
+};
 export const services = [
   {
     name: "Screening",

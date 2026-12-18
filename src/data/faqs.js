@@ -1,4 +1,30 @@
 export const faqs = {
+  general: [
+    {
+      q: "What is Carnival Castle?",
+      a: "Carnival Castle is a private celebration destination offering themed private theatres, decor, food, photography, and entertainment for memorable occasions.",
+    },
+    {
+      q: "Where are your venues located?",
+      a: "Our venues are located in Gachibowli, Kondapur, and Miyapur, Hyderabad. Availability may vary by theatre and package.",
+    },
+    {
+      q: "How do I book a celebration?",
+      a: "You can book through the website, choose an occasion or package, and submit your preferred date and venue details. Our team will confirm availability and help complete the booking.",
+    },
+    {
+      q: "What is included in a package?",
+      a: "Package inclusions vary, but commonly include theatre access, celebration decor, food, cake, photography, and selected entertainment. The final inclusions will be clearly shown before confirmation.",
+    },
+    {
+      q: "Can I bring outside food or decorations?",
+      a: "Outside food and decor policies depend on the venue and selected package. Please contact our team before bringing personal items so we can confirm what is permitted.",
+    },
+    {
+      q: "Can I reschedule or cancel my booking?",
+      a: "Rescheduling and cancellation options depend on the booking terms and notice period. Please review the Refund Policy or contact our team for help with an existing reservation.",
+    },
+  ],
   kids: [
     {
       q: "What age group are these parties for?",

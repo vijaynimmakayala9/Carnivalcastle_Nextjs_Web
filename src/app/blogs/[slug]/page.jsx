@@ -10,7 +10,7 @@ export async function generateMetadata({ params }) {
   return b
     ? metadataFor(
         b.title,
-        "Archived article unavailable in this preview.",
+        b.excerpt,
         "/blogs/" + slug,
         false,
       )

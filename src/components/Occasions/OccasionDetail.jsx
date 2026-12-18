@@ -14,6 +14,8 @@ import { packages } from "@/data/packages";
 import PackageCards from "@/components/Global/PackageCards";
 import { gallery } from "@/data/site";
 import { faqs } from "@/data/faqs";
+import VideoTestimonials from "@/components/Global/VideoTestimonials";
+import { videoTestimonials } from "@/data/site";
 function CTA({
   href = "/booknow",
   children = "Plan your celebration",
@@ -163,6 +165,10 @@ export default function OccasionDetail({ occasion: o }) {
       <Section alternate title="Get inspired">
         <Gallery images={gallery} />
       </Section>
+      <VideoTestimonials
+        items={videoTestimonials[o.slug] || videoTestimonials.home.slice(0, 2)}
+        title={`${o.name} stories in motion`}
+      />
       <Section title="Your questions, answered">
         <FAQs items={faqs[o.slug] || []} />
       </Section>

@@ -12,6 +12,8 @@ import HomeCustomerStories from "./HomeCustomerStories";
 import HomeBranches from "./HomeBranches";
 import HomeFAQs from "./HomeFAQs";
 import HomeEnquiry from "./HomeEnquiry";
+import VideoTestimonials from "@/components/Global/VideoTestimonials";
+import { videoTestimonials } from "@/data/site";
 export default function Home() {
   return (
     <>
@@ -25,6 +27,10 @@ export default function Home() {
       <HomeOccasions />
       <HomeServices />
       <HomeGallery />
+      <VideoTestimonials
+        items={videoTestimonials.home}
+        title="Celebration stories in motion"
+      />
       <HomeCustomerStories />
       <HomeBranches />
       <HomeFAQs />

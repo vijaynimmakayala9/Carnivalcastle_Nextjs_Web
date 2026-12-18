@@ -56,15 +56,21 @@ const mainLinks = [
   ["My Profile", "/profile", UserRound],
 ];
 const moreLinks = [
-  ["Refund Policy", "/refund-policy", ShieldCheck],
   ["Reviews", "/reviews", Star],
-  ["Terms & Conditions", "/terms", ShieldCheck],
   ["Privacy Policy", "/privacy-policy", ShieldCheck],
+  ["Terms & Conditions", "/terms", ShieldCheck],
+  ["Refund Policy", "/refund-policy", ShieldCheck],
 ];
 const pick = (hrefs) =>
   hrefs.map((h) => mainLinks.find(([, href]) => href === h));
 // Desktop links on either side of the castle gate.
-const leftLinks = pick(["/", "/about", "/locations", "/occasions", "/packages"]);
+const leftLinks = pick([
+  "/",
+  "/about",
+  "/locations",
+  "/occasions",
+  "/packages",
+]);
 const rightLinks = pick(["/addons", "/gallery", "/services", "/profile"]);
 const barHrefs = [...leftLinks, ...rightLinks].map(([, href]) => href);
 const overflowMain = mainLinks.filter(([, href]) => !barHrefs.includes(href));
@@ -168,7 +174,10 @@ export default function Header() {
     } catch {
       // The persistent header still tracks visits when storage is blocked.
     }
-    if (effects && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      effects &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       introRef.current.hidden = false;
     }
   }, [path, effects]);
@@ -551,7 +560,9 @@ export default function Header() {
                 className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white-text/30 hover:bg-white-text/15 focus-visible:outline-2 focus-visible:outline-light-gold aria-current:border-luxury-gold aria-current:text-light-gold sm:px-4"
               >
                 <UserRound size={20} />
-                <span className="sr-only text-sm font-semibold sm:not-sr-only">My Profile</span>
+                <span className="sr-only text-sm font-semibold sm:not-sr-only">
+                  My Profile
+                </span>
               </Link>
             </div>
             <div className="relative -mb-9 self-end">
@@ -575,7 +586,8 @@ export default function Header() {
                 aria-label="Book now"
                 className="cc-ticket flex h-10 items-center gap-1.5 bg-luxury-gold px-3.5 text-xs font-bold text-deep-purple focus-visible:outline-2 focus-visible:outline-light-gold"
               >
-                <Ticket size={16} /> <span className="hidden min-[400px]:inline">Book</span>
+                <Ticket size={16} />{" "}
+                <span className="hidden min-[400px]:inline">Book</span>
               </Link>
             </div>
           </div>
