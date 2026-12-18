@@ -48,7 +48,7 @@ export default function HomeEnquiry() {
             className="mt-3 flex items-center justify-center gap-2"
           >
             <span className="h-px w-8 bg-luxury-gold/60" />
-            <span className="size-1.5 rotate-45 bg-luxury-gold/60" />
+            <span className="size-1.5 rotate-45 bg-luxury-gold/60" /> 
             <Sparkles
               size={15}
               strokeWidth={1.5}
