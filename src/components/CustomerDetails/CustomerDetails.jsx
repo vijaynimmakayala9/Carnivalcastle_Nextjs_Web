@@ -7,7 +7,7 @@ export default function CustomerDetails({ state, patch }) {
       </p>
       {[
         ["name", "Customer name", "text"],
-        ["phone", "Mobile number (10 digits)", "tel"],
+        ["phone", "WhatsApp Number (10 digits)", "tel"],
         ["email", "Email (optional)", "email"],
       ].map(([key, label, type]) => (
         <label className="cc-unified-field" key={key}>

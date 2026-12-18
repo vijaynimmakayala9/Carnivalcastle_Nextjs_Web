@@ -333,10 +333,10 @@ export default function EnquiryForm() {
                 />
               </div>
             </label>
-            {/* Phone number */}
+            {/* WhatsApp number */}
             <label className="block min-w-0">
               <span className={labelClass}>
-                Phone number<span className="ml-1 text-rose-600">*</span>
+                WhatsApp Number<span className="ml-1 text-rose-600">*</span>
               </span>
               <div className="relative">
                 <input
@@ -344,10 +344,10 @@ export default function EnquiryForm() {
                   name="phone"
                   type="tel"
                   inputMode="tel"
-                  placeholder="Enter phone number"
+                  placeholder="Enter WhatsApp Number"
                   required
                   pattern={"[+0-9 \\(\\)\\-]{10,18}"}
-                  title="Enter a phone number with 10 to 18 characters using digits, spaces, plus signs, parentheses or hyphens."
+                  title="Enter a WhatsApp number with 10 to 18 characters using digits, spaces, plus signs, parentheses or hyphens."
                   autoComplete="off"
                   maxLength={18}
                 />

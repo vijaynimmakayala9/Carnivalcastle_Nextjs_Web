@@ -4,7 +4,15 @@ import { authRequest } from "@/lib/authClient";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Coins, Ticket, Gift, UserRound, History } from "lucide-react";
+import {
+  Coins,
+  Ticket,
+  Gift,
+  UserRound,
+  History,
+  CalendarDays,
+  MapPin,
+} from "lucide-react";
 import { useBooking } from "@/context/BookingContext";
 import {
   accountInfo,
@@ -13,6 +21,21 @@ import {
 } from "@/lib/bookingPromotions";
 import { totals, money } from "@/lib/booking";
 import { rewardConfig } from "@/data/rewards";
+
+const sampleBookings = [
+  {
+    occasion: "Birthday Celebration",
+    venue: "Lyra Theatre",
+    location: "Gachibowli",
+    guests: 8,
+  },
+  {
+    occasion: "Anniversary Surprise",
+    venue: "Royal Theatre",
+    location: "Kondapur",
+    guests: 2,
+  },
+];
 
 export default function ProfileDemo() {
   const { state, dispatch, session, updateSession } = useBooking(),
@@ -48,6 +71,50 @@ export default function ProfileDemo() {
         Your sign-in lasts 24 hours. Bookings and rewards are previews stored in this tab.
       </p>
       <BookingProgress state={state} />
+      {session.demo && (
+        <section
+          aria-labelledby="sample-bookings-heading"
+          className="cc-discount-box space-y-3"
+        >
+          <div className="flex items-start gap-3">
+            <CalendarDays size={22} aria-hidden="true" />
+            <div>
+              <h2
+                id="sample-bookings-heading"
+                className="font-serif text-xl font-bold"
+              >
+                Sample celebration bookings
+              </h2>
+              <p className="mt-1 text-xs text-secondary-text">
+                Illustrative demo data only; these examples are not part of
+                your booking history or rewards.
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {sampleBookings.map((booking) => (
+              <article
+                key={booking.occasion}
+                className="rounded-xl border border-default-border bg-brand-white p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-semibold">{booking.occasion}</h3>
+                  <span className="shrink-0 rounded-full bg-light-lavender px-2.5 py-1 text-xs font-semibold text-royal-purple">
+                    Example
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-secondary-text">
+                  {booking.venue}
+                </p>
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-secondary-text">
+                  <MapPin size={14} aria-hidden="true" />
+                  {booking.location} · {booking.guests} guests
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="grid grid-cols-2 gap-2">
         <div className="cc-discount-box">
           <Coins size={23} />

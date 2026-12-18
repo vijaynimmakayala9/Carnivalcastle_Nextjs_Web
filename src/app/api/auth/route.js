@@ -143,7 +143,7 @@ export async function POST(request) {
       return response;
     }
     if (typeof phone !== "string" || !/^[6-9]\d{9}$/.test(phone))
-      return error("Enter a valid 10-digit Indian mobile number.");
+      return error("Enter a valid 10-digit Indian WhatsApp number.");
     if (!["send", "verify"].includes(action)) return error("Invalid action.");
     if (demo) return demoAuth(request, action, phone, code);
     if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32 ||

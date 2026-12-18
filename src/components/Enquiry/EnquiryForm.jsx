@@ -6,8 +6,8 @@ export default function EnquiryForm() {
   return (
     <form
       className={
-        "royal-enquiry rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm" +
-        " max-w-3xl space-y-4"
+        "royal-enquiry w-full rounded-2xl border border-default-border bg-brand-white p-4 shadow-sm" +
+        " space-y-4 sm:p-6"
       }
       onSubmit={(e) => {
         e.preventDefault();
@@ -17,11 +17,11 @@ export default function EnquiryForm() {
       data-no-motion
     >
       <FestivalBookingAccent />
-      <p className="rounded-lg bg-light-lavender p-3 text-sm">
+      <p className="rounded-lg bg-light-lavender p-3 text-xs leading-5 text-secondary-text sm:text-sm">
         Enquiry preview: no details are sent or saved. For a real enquiry, call
         Carnival Castle.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="space-y-2 text-sm font-semibold">
           Name
           <input
@@ -29,22 +29,26 @@ export default function EnquiryForm() {
               "w-full rounded-xl border border-secondary-text/60 bg-brand-white px-4 py-3 text-primary-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple"
             }
             name="name"
+            placeholder="Enter your name"
             required
-            autoComplete="off"
+            autoComplete="name"
             maxLength={80}
           />
         </label>
         <label className="space-y-2 text-sm font-semibold">
-          Phone
+          WhatsApp Number
           <input
             className={
               "w-full rounded-xl border border-secondary-text/60 bg-brand-white px-4 py-3 text-primary-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple"
             }
             name="phone"
             type="tel"
+            inputMode="tel"
+            placeholder="Enter WhatsApp Number"
             required
             pattern="[+0-9 ()-]{10,18}"
-            autoComplete="off"
+            autoComplete="tel"
+            maxLength={18}
           />
         </label>
         <label className="space-y-2 text-sm font-semibold">
@@ -55,7 +59,9 @@ export default function EnquiryForm() {
             }
             type="email"
             name="email"
-            autoComplete="off"
+            placeholder="you@example.com"
+            autoComplete="email"
+            maxLength={254}
           />
         </label>
         <label className="space-y-2 text-sm font-semibold">
@@ -90,11 +96,12 @@ export default function EnquiryForm() {
           name="message"
           rows={4}
           maxLength={500}
+          placeholder="Share your preferred date, venue, decorations or any special requests..."
         />
       </label>
       <button
         className={
-          "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-luxury-gold text-deep-purple hover:bg-light-gold"
+          "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-luxury-gold text-deep-purple hover:bg-light-gold sm:w-auto"
         }
       >
         Preview enquiry

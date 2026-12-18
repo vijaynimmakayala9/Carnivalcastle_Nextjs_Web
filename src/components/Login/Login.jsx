@@ -70,7 +70,7 @@ export default function Login({ returnTo, earnOnly }) {
               ? "Test OTP: " + demoCode + ". No WhatsApp message was sent."
               : sent
               ? "Enter the six-digit code sent to +91 " + phone + ". It expires in 5 minutes."
-              : "Enter your mobile number to receive a one-time code on WhatsApp."}
+              : "Enter your WhatsApp number to receive a one-time code."}
           </p>
         </div>
         <form className="space-y-5 p-6 text-deep-purple sm:p-8"
@@ -89,7 +89,7 @@ export default function Login({ returnTo, earnOnly }) {
                 inputMode="numeric"
                 autoComplete={sent ? "one-time-code" : "tel-national"}
                 pattern={sent ? "[0-9]{6}" : "[6-9][0-9]{9}"}
-                placeholder={sent ? "6-digit OTP" : "10-digit mobile number"}
+                placeholder={sent ? "6-digit OTP" : "10-digit WhatsApp number"}
                 className="min-w-0 flex-1 bg-transparent py-4 font-normal outline-none"
                 value={sent ? code : phone}
                 disabled={busy}

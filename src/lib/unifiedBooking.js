@@ -121,7 +121,7 @@ export function issues(s, index) {
     if (!s.customer.name.trim())
       out.push(["customer name", "customer-name", 2]);
     if (!/^\d{10}$/.test(s.customer.phone.trim()))
-      out.push(["10-digit mobile number", "customer-phone", 2]);
+      out.push(["10-digit WhatsApp number", "customer-phone", 2]);
     if (
       s.customer.email &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.customer.email)
